@@ -11,7 +11,7 @@ FOLDER STRUCTURE
   js/theme-init.js        Applies saved settings (night mode etc.) before the page shows
   js/icons.js             The SVG icon set used across the site
   js/data.js              ALL TEXT CONTENT: contacts, divisions, services, tools, FAQs, slides
-  js/demos.js             The 3 live templates (ShopNova store, Kings Cut barbershop, business card)
+  js/demos.js             Built-in demos (Kings Cut barbershop, business card) + store thumbnail
   js/app.js               Pages, sidebar, settings, slider, forms and security helpers
   assets/images/          Your logo (logo-full.png, logo-mark.png), favicons and banner images
   templates/endeavour-stores/  Full online-store template (shop, cart, wishlist, checkout with MoMo & Visa)
