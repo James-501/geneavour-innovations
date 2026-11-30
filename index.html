@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="teal" data-size="m">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <!-- Security: only allow this site's own files to load; block plugins, framing of forms, and foreign scripts -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: blob: file:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; manifest-src 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#ffffff">
+  <title>Geneavour Innovations — Engineering Tomorrow, Today</title>
+  <meta name="description" content="Geneavour Innovations: digital solutions, electrical engineering, design & simulation, emerging technologies and R&D. Takoradi, Ghana.">
+  <meta property="og:title" content="Geneavour Innovations — Engineering Tomorrow, Today">
+  <meta property="og:description" content="Technology, engineering and innovation solutions from Takoradi, Ghana.">
+  <meta property="og:image" content="assets/images/hero-home.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/theme-init.js"></script>
+</head>
+<body>
+  <a class="sr-only" href="#app">Skip to content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav">
+      <button class="icon-btn burger" id="openSidebar" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a class="logo" href="#/home" data-go="home" aria-label="Geneavour Innovations home">
+        <img src="assets/images/logo.svg" alt="" width="40" height="40">
+        <span>Geneavour<small>INNOVATIONS</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main"><ul id="mainNav"></ul></nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to night mode"></button>
+        <button class="icon-btn" id="openSettings" type="button" aria-label="Settings" title="Settings">
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>
+        </button>
+        <button class="btn btn-primary btn-sm nav-cta" type="button" data-quote>Request a Quote</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ SIDEBAR (opens from the ☰ button) ============ -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="sidebar" id="sidebar" aria-label="Menu and settings" aria-hidden="true" inert>
+    <div class="sb-head">
+      <a class="logo" href="#/home" data-go="home"><img src="assets/images/logo.svg" alt="" width="36" height="36"><span>Geneavour<small>INNOVATIONS</small></span></a>
+      <button class="icon-btn" id="closeSidebar" type="button" aria-label="Close menu">
+        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="sb-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="menu" class="on" aria-selected="true">Menu</button>
+      <button type="button" role="tab" data-tab="settings" aria-selected="false">Settings</button>
+    </div>
+    <div class="sb-body">
+      <div class="sb-panel" id="sbMenu"></div>
+      <div class="sb-panel" id="sbSettings" hidden></div>
+    </div>
+    <div class="sb-foot" id="sbFoot"></div>
+  </aside>
+
+  <!-- ============ PAGE CONTENT (rendered by js/app.js) ============ -->
+  <main id="app" tabindex="-1">
+    <noscript><div class="container" style="padding:80px 0"><h1>Geneavour Innovations</h1><p>Please enable JavaScript to view this website.</p></div></noscript>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site">
+    <div class="container">
+      <div class="fgrid">
+        <div>
+          <a class="logo" href="#/home" data-go="home"><img src="assets/images/logo.svg" alt="" width="40" height="40"><span>Geneavour<small>INNOVATIONS</small></span></a>
+          <p style="color:var(--muted);margin-top:16px;font-size:.92rem;max-width:330px">Engineering Tomorrow, Today. Technology, engineering and innovation solutions from Takoradi, Ghana.</p>
+        </div>
+        <div><h4>Company</h4><ul>
+          <li><a href="#/about" data-go="about">About Us</a></li><li><a href="#/projects" data-go="projects">Projects</a></li>
+          <li><a href="#/industries" data-go="industries">Industries</a></li><li><a href="#/insights" data-go="insights">Insights</a></li></ul></div>
+        <div><h4>Services</h4><ul id="footServices"></ul></div>
+        <div><h4>Contact</h4><ul id="footContact"></ul></div>
+      </div>
+      <div class="copy"><span>© <span id="yr"></span> Geneavour Innovations. All rights reserved.</span><span>Engineering Tomorrow, Today.</span></div>
+    </div>
+  </footer>
+
+  <!-- Floating buttons -->
+  <button class="fab to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+  </button>
+  <a class="fab wa-float" id="waFloat" href="#" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2-5.5A8.4 8.4 0 1 1 21 11.5Z"/></svg>
+  </a>
+
+  <!-- Modal & toast -->
+  <div class="overlay" id="overlay" aria-hidden="true"><div class="modal" id="modal" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Scripts (order matters) -->
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/demos.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
