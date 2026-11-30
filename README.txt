@@ -13,12 +13,13 @@ FOLDER STRUCTURE
   js/data.js              ALL TEXT CONTENT: contacts, divisions, services, tools, FAQs, slides
   js/demos.js             The 3 live templates (ShopNova store, Kings Cut barbershop, business card)
   js/app.js               Pages, sidebar, settings, slider, forms and security helpers
-  assets/images/          Logo, favicon and the banner images (SVG)
+  assets/images/          Your logo (logo-full.png, logo-mark.png), favicons and banner images
   .htaccess               Security headers for Apache/cPanel hosting
   _headers                Security headers for Netlify / Cloudflare Pages hosting
 
 EDITING CONTENT
   Open js/data.js in any text editor (VS Code, Notepad++).
+  - Tools descriptions, quote-page FAQ and feature options are also in js/data.js.
   - To make a division ACTIVE, change  active: false  to  active: true
   - Change text, services, tools or FAQs in the same file.
 

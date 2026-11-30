@@ -31,7 +31,7 @@
         ["trending", "Digital Marketing", "SEO, online advertising, digital brand development", "Get found on Google and grow your online brand with targeted campaigns."],
         ["cog", "Software Solutions", "Custom business software and automation", "Tools that automate repetitive work and save your team time."]
       ],
-      tools: ["HTML5", "CSS3", "JavaScript", "React", "Node.js", "PHP", "WordPress", "Flutter", "Firebase", "MySQL", "Figma", "Paystack / MoMo"],
+      tools: ["HTML5", "CSS3", "JavaScript", "React", "Node.js", "Paystack / MoMo"],
       faq: [
         ["How long does a business website take?", "A standard business website typically takes 1–3 weeks depending on the number of pages and how ready your content is."],
         ["Can you integrate Mobile Money payments?", "Yes. E-commerce projects can include Mobile Money and card payments through providers such as Paystack or Flutterwave."],
@@ -174,6 +174,51 @@
     ["spark", "Emerging Tech", "AI for small businesses: practical first steps", "Simple ways AI tools can save time on customer service, records and marketing."]
   ];
 
+  /* What each technology / tool is — shown when a visitor taps a tool button. [icon, description, what we use it for] */
+  const TOOL_INFO = {
+    "HTML5": ["file", "The standard language that structures every web page.", "Fast, accessible, search-engine-friendly pages for your business."],
+    "CSS3": ["palette", "The styling language for layouts, colours, fonts and animations.", "Beautiful designs that adapt perfectly to phones, tablets and laptops."],
+    "JavaScript": ["bolt", "The programming language that makes websites interactive.", "Menus, sliders, forms, shopping carts and booking systems."],
+    "React": ["layers", "A modern library for building fast, app-like web interfaces.", "Dashboards, customer portals and web applications."],
+    "Node.js": ["cpu", "Runs JavaScript on the server to power back-end systems.", "APIs, management systems and secure business tools."],
+    "Paystack / MoMo": ["cart", "Secure online payment gateways for Ghana and Africa.", "Accepting Mobile Money and card payments on your website."],
+    "ETAP": ["bolt", "Power system analysis software.", "Load flow, short-circuit and protection studies."],
+    "PVsyst": ["sun", "Solar photovoltaic design and simulation software.", "Sizing solar systems and estimating energy production."],
+    "CADe SIMU": ["sliders", "Electrical control circuit simulation software.", "Simulating motor control and wiring circuits before building."],
+    "PLC Systems": ["factory", "Programmable logic controllers for industrial control.", "Automating machines, motors and industrial processes."],
+    "MATLAB": ["chart", "Numerical computing environment for engineers.", "Engineering calculations, data analysis and modelling."],
+    "Simulink": ["activity", "Block-diagram simulation of dynamic systems.", "Control system design and simulation projects."],
+    "Python": ["cpu", "A versatile programming language.", "AI, data analysis and automation scripts."],
+    "TensorFlow": ["spark", "A machine-learning framework.", "Building and training AI models."],
+    "Arduino": ["cpu", "Microcontroller platform for electronics prototyping.", "Sensors, smart devices and automation prototypes."],
+    "Raspberry Pi": ["cpu", "A small single-board computer.", "IoT gateways, smart monitoring and edge computing."],
+    "ESP32": ["wifi", "Wi-Fi and Bluetooth microcontroller.", "Low-cost connected IoT devices."],
+    "AWS / Azure": ["cloud", "Leading cloud computing platforms.", "Hosting, storage and connected cloud applications."],
+    "3D Printing": ["box", "Additive manufacturing of physical parts.", "Prototype parts and product enclosures."],
+    "Rapid Prototyping": ["bulb", "Quickly building working models of ideas.", "Testing concepts early before full development."],
+    "Lab Testing": ["flask", "Controlled measurement and validation.", "Checking performance and reliability of systems."],
+    "Feasibility Analysis": ["clipboard", "Technical and economic viability studies.", "Deciding if a project is worth pursuing before investing."],
+    "Embedded C": ["cpu", "Programming language for device firmware.", "Software running inside electronic products."],
+    "PCB Design": ["layers", "Designing printed circuit boards.", "Turning electronic circuits into manufacturable boards."],
+    "IoT Platforms": ["wifi", "Cloud dashboards for connected devices.", "Monitoring and controlling smart devices remotely."],
+    "Industrial Design": ["pen", "Designing a product's form and ergonomics.", "Attractive, practical product enclosures."]
+  };
+
+  /* Start Your Project (quote) page */
+  const FEATURES = [
+    ["mail", "Contact form"], ["cart", "Online payments"], ["book", "Blog or news"], ["clock", "Online booking"],
+    ["layers", "Photo gallery"], ["share", "Social media links"], ["award", "Customer reviews"], ["chat", "FAQ section"]
+  ];
+  const BUSINESS_TYPES = ["Retail / Shop", "Restaurant / Food", "Beauty / Barbering / Salon", "Health / Clinic / Pharmacy", "Education / School", "Church / NGO", "Real Estate", "Engineering / Construction", "Transport / Logistics", "Personal brand / Portfolio", "Other"];
+  const QUOTE_FAQ = [
+    ["How much does a website cost?", "It depends on the number of pages and the features you need. After reviewing your request we send you a clear quote with no hidden charges."],
+    ["How long does it take?", "Most business websites are ready in 1–3 weeks. Online stores and booking systems can take a little longer depending on features."],
+    ["What do I need to provide?", "Your logo, a few photos, your contact details and some information about your business. Don't worry if you don't have everything — we can help you prepare content."],
+    ["Can you set up my domain and hosting?", "Yes. We can guide you or set up your domain name (e.g. .com or .com.gh) and hosting for you."],
+    ["Can I update the website myself later?", "Yes. We can build it so you can make simple updates, or we can handle updates for you with a maintenance plan."],
+    ["How do I pay?", "Payment terms are agreed in your quote. Mobile Money and bank transfer are accepted."]
+  ];
+
   window.GI = window.GI || {};
-  Object.assign(window.GI, deepFreeze({ CONTACT, DIVISIONS, TEMPLATES, VALUES, SLIDES, PROCESS, INDUSTRIES, POSTS }));
+  Object.assign(window.GI, deepFreeze({ CONTACT, DIVISIONS, TEMPLATES, VALUES, SLIDES, PROCESS, INDUSTRIES, POSTS, TOOL_INFO, FEATURES, BUSINESS_TYPES, QUOTE_FAQ }));
 })();

@@ -1,8 +1,8 @@
 /* Applies saved display settings before the page paints (prevents a white flash in night mode). */
 (function () {
   "use strict";
-  var ALLOWED = { theme: ["light", "dark"], motion: ["on", "off"], size: ["s", "m", "l"], accent: ["teal", "blue", "indigo", "emerald"] };
-  var p = { theme: "light", motion: "on", size: "m", accent: "teal" };
+  var ALLOWED = { theme: ["light", "dark"], motion: ["on", "off"], size: ["s", "m", "l"], accent: ["brand", "teal", "indigo", "emerald"] };
+  var p = { theme: "light", motion: "on", size: "m", accent: "brand" };
   try {
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) p.motion = "off";
     var raw = JSON.parse(localStorage.getItem("gi-prefs") || "{}");

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   const GI = window.GI;
-  const { CONTACT: C, DIVISIONS, TEMPLATES, VALUES, SLIDES, PROCESS, INDUSTRIES, POSTS, ICON, Demos } = GI;
+  const { CONTACT: C, DIVISIONS, TEMPLATES, VALUES, SLIDES, PROCESS, INDUSTRIES, POSTS, TOOL_INFO, FEATURES, BUSINESS_TYPES, QUOTE_FAQ, ICON, Demos } = GI;
 
   /* ---------------- Helpers ---------------- */
   const $ = (s, r = document) => r.querySelector(s);
@@ -25,9 +25,9 @@
 
   /* ---------------- Preferences (settings) ---------------- */
   const PREF_KEY = "gi-prefs";
-  const DEFAULTS = Object.freeze({ theme: "light", motion: "on", size: "m", accent: "teal" });
-  const ALLOWED = Object.freeze({ theme: ["light", "dark"], motion: ["on", "off"], size: ["s", "m", "l"], accent: ["teal", "blue", "indigo", "emerald"] });
-  const ACCENTS = { teal: "#0e7490", blue: "#1d4ed8", indigo: "#4f46e5", emerald: "#047857" };
+  const DEFAULTS = Object.freeze({ theme: "light", motion: "on", size: "m", accent: "brand" });
+  const ALLOWED = Object.freeze({ theme: ["light", "dark"], motion: ["on", "off"], size: ["s", "m", "l"], accent: ["brand", "teal", "indigo", "emerald"] });
+  const ACCENTS = { brand: "#1d4fc4", teal: "#0e7490", indigo: "#4f46e5", emerald: "#047857" };
   function loadPrefs() {
     const p = { ...DEFAULTS };
     if (document.documentElement.classList.contains("no-motion")) p.motion = "off";
@@ -43,10 +43,10 @@
     const r = document.documentElement;
     r.dataset.theme = prefs.theme; r.dataset.accent = prefs.accent; r.dataset.size = prefs.size;
     r.classList.toggle("no-motion", prefs.motion === "off");
-    const tt = $("#themeToggle");
-    tt.innerHTML = ic(prefs.theme === "dark" ? "sun" : "moon");
-    tt.setAttribute("aria-label", prefs.theme === "dark" ? "Switch to light mode" : "Switch to night mode");
-    tt.title = tt.getAttribute("aria-label");
+    const dark = prefs.theme === "dark", tt = $("#sbTheme");
+    tt.innerHTML = ic(dark ? "sun" : "moon") + `<span>${dark ? "Light mode" : "Night mode"}</span>`;
+    tt.setAttribute("aria-pressed", dark);
+    tt.title = dark ? "Switch to light mode" : "Switch to night mode";
     const meta = $('meta[name="theme-color"]'); if (meta) meta.content = prefs.theme === "dark" ? "#0a1020" : "#ffffff";
     syncSettingsUI();
   }
@@ -255,8 +255,9 @@
             <a class="citem reveal" style="--d:.15s" href="https://www.google.com/maps/search/?api=1&query=Esikafoambantem%20Takoradi" target="_blank" rel="noopener noreferrer"><span class="set-ic">${ic("pin")}</span><div><small>Location</small><b>${C.loc}</b></div></a>
             <div class="citem reveal" style="--d:.2s"><span class="set-ic">${ic("user")}</span><div><small>Founder</small><b>${C.name}</b></div></div>
             <div class="citem reveal" style="--d:.25s"><span class="set-ic">${ic("clock")}</span><div><small>Hours</small><b>Mon – Sat · 8:00am – 6:00pm</b></div></div>
-          </div><div class="card reveal">${quoteForm("Send us a message", "")}</div></div></section>`;
+          </div><div class="card reveal">${contactForm()}</div></div></section>`;
     },
+    quote(preset) { return projectPage(preset); },
     demo(id) {
       const t = TEMPLATES.find(x => x.id === id);
       return `<div class="demo-bar"><div class="container"><div class="dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i>&nbsp; Live demo · ${t.name}</div>
@@ -340,19 +341,145 @@
      <span class="msg">${{ name: "Please enter your full name (letters only).", email: "Please enter a valid email address.", phone: "Please enter a valid phone / WhatsApp number." }[v] || "This field is required."}</span></div>`;
   const honeypot = `<input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">`;
 
-  function quoteForm(title, preset) {
-    const opts = DIVISIONS[0].services.map(s => s[1]).concat(TEMPLATES.map(t => "Template: " + t.name), ["Other / Not sure"]);
-    return `<h3 style="margin-bottom:6px">${title}</h3><p style="margin-bottom:20px;font-size:.92rem">Fill this in and we'll open WhatsApp with your request ready to send.</p>
-      <form class="form" id="qform" novalidate>${honeypot}
+  const area = (label, name, { req = false, max = 600, ph = "", hint = "", rows = 3 } = {}) =>
+    `<div class="f"><label for="f-${name}">${label}${req ? ' <span class="req">*</span>' : ""}</label>
+     <textarea id="f-${name}" name="${name}" rows="${rows}" maxlength="${max}" placeholder="${ph}" ${req ? 'data-v="req" required' : ""}></textarea>
+     ${hint ? `<div class="hint">${hint}</div>` : ""}<span class="msg">Please fill this in.</span></div>`;
+  const selectField = (label, name, opts, { req = false, selected = "", first = "" } = {}) =>
+    `<div class="f"><label for="f-${name}">${label}${req ? ' <span class="req">*</span>' : ""}</label>
+     <select id="f-${name}" name="${name}" ${req ? 'data-v="req" required' : ""}>${first ? `<option value="">${first}</option>` : ""}
+     ${opts.map(o => `<option ${o === selected ? "selected" : ""}>${esc(o)}</option>`).join("")}</select><span class="msg">Please choose an option.</span></div>`;
+  const quoteOptions = () => DIVISIONS[0].services.map(s => s[1]).concat(TEMPLATES.map(t => "Template: " + t.name), ["Other / Not sure"]);
+
+  /* Simple message form used on the Contact page */
+  function contactForm() {
+    return `<h3 style="margin-bottom:6px">Send us a message</h3><p style="margin-bottom:20px;font-size:.92rem">Have a question? We'll reply on WhatsApp or email.</p>
+      <form class="form" id="cform" novalidate>${honeypot}
         <div class="f2">${field("Full name", "name", "name", { auto: "name", ph: "e.g. Kofi Mensah", max: 60 })}${field("Phone / WhatsApp", "phone", "phone", { type: "tel", auto: "tel", ph: "+233 ...", max: 20 })}</div>
         ${field("Email", "email", "email", { type: "email", req: false, auto: "email", ph: "you@example.com", max: 120 })}
-        <div class="f"><label for="f-service">Service needed <span class="req">*</span></label><select id="f-service" name="service" data-v="req" required><option value="">Select a service…</option>
-          ${opts.map(o => `<option ${preset && o.includes(preset) ? "selected" : ""}>${esc(o)}</option>`).join("")}</select><span class="msg">Please choose a service.</span></div>
-        <div class="f"><label for="f-budget">Budget (GH₵)</label><select id="f-budget" name="budget"><option>Not sure yet</option><option>Under 1,000</option><option>1,000 – 3,000</option><option>3,000 – 10,000</option><option>10,000+</option></select></div>
-        <div class="f"><label for="f-msg">Project details</label><textarea id="f-msg" name="msg" rows="4" maxlength="800" placeholder="Tell us about your project…"></textarea></div>
+        ${area("Your message", "msg", { req: true, max: 800, rows: 4, ph: "How can we help you?" })}
         <div class="hero-actions"><button class="btn btn-primary" type="submit">${ic("chat")} Send via WhatsApp</button><button class="btn btn-outline" type="button" data-email-send>${ic("mail")} Send via Email</button></div>
-        <p class="secure-note">${ic("lock")} Your details go directly to us via WhatsApp or email. Nothing is stored on this website.</p></form>`;
+        <p class="secure-note">${ic("lock")} Your details go directly to us via WhatsApp or email. Nothing is stored on this website.</p></form>
+        <div class="notice ok" style="color:var(--text);max-width:none">${ic("bulb")}<div><b style="color:var(--success)">Planning a website?</b> Use our guided form to tell us exactly what you need. <a href="#/quote" data-quote style="color:var(--link);font-weight:600">Start your project →</a></div></div>`;
   }
+
+  /* ---------- Start Your Project (multi-step quote page) ---------- */
+  const STEPS = ["Contact", "Business", "Website needs", "Files & send"];
+  function projectPage(preset) {
+    const opts = quoteOptions();
+    const p = String(preset || "").toLowerCase();
+    const selected = opts.find(o => o.toLowerCase() === p) || (p ? opts.find(o => o.toLowerCase().includes(p)) : "") || "";
+    return pageHero("hero-digital.svg", `<span>Start Your Project</span>`, "Request a quote", "Start your project",
+      "Tell us what you need — the more you share, the better we can plan the perfect website for your business.")
+      + `<section><div class="container project-grid">
+      <div class="card" id="projectCard" style="padding:30px">
+        <div class="stepper" id="stepper">${STEPS.map((s, i) => `<button type="button" data-step="${i}" class="${i ? "" : "on"}" ${i ? "disabled" : ""}><span><span class="num">${i + 1}. </span>${s}</span></button>`).join("")}</div>
+        <form class="form" id="pform" novalidate>${honeypot}
+          <div class="step-panel" data-panel="0"><h3>Your contact details</h3><p>How can we reach you about your project?</p>
+            ${field("Full name", "name", "name", { auto: "name", ph: "e.g. Kofi Mensah", max: 60 })}
+            <div class="f2">${field("Phone / WhatsApp", "phone", "phone", { type: "tel", auto: "tel", ph: "+233 ...", max: 20 })}${field("Email", "email", "email", { type: "email", req: false, auto: "email", ph: "you@example.com", max: 120 })}</div>
+          </div>
+          <div class="step-panel" data-panel="1" hidden><h3>About your business</h3><p>Help us understand your business and customers.</p>
+            <div class="f2">${field("Business name", "business", "req", { ph: "e.g. Mensah Enterprise", max: 80 })}${selectField("Type of business", "btype", BUSINESS_TYPES, { req: true, first: "Select…" })}</div>
+            ${selectField("Service needed", "service", opts, { req: true, selected, first: "Select a service…" })}
+            ${area("Who are your customers?", "customers", { req: true, ph: "e.g. Young professionals in Takoradi, students, companies in the oil & gas sector…" })}
+          </div>
+          <div class="step-panel" data-panel="2" hidden><h3>What should your website do?</h3><p>Describe your needs, the problems to solve and the features you'd like.</p>
+            ${area("What should the website do?", "purpose", { req: true, rows: 4, ph: "e.g. Show our products, let customers order online and contact us on WhatsApp…" })}
+            ${area("What problems should we solve?", "problems", { ph: "e.g. Customers can't find us online, we take bookings by phone and miss some…" })}
+            <div class="f"><label>Features you'd like</label><div class="feat-grid">${FEATURES.map(([icon, label]) => `<label class="feat"><input type="checkbox" name="features" value="${esc(label)}"><span class="fi">${ic(icon)}</span>${label}<span class="ck">${ic("check")}</span></label>`).join("")}</div></div>
+            ${field("Other features (optional)", "otherfeat", "", { req: false, ph: "e.g. Live chat, member login, price list…", max: 160 })}
+            <div class="f2">${selectField("Budget (GH₵)", "budget", ["Not sure yet", "Under 1,000", "1,000 – 3,000", "3,000 – 10,000", "10,000+"])}${selectField("When do you need it?", "timeline", ["Flexible", "As soon as possible", "Within 2 weeks", "Within 1 month", "In 2–3 months"])}</div>
+          </div>
+          <div class="step-panel" data-panel="3" hidden><h3>Files & final details</h3><p>Upload your logo, photos or documents (optional), then review and send.</p>
+            <div class="f"><label>Upload files <span style="color:var(--muted);font-weight:500">(optional — logo, photos, documents)</span></label>
+              <label class="dropzone" id="dropzone" for="f-files"><span class="set-ic">${ic("download")}</span><b>Click to choose files or drag them here</b><small>Images, PDF, Word, Excel or PowerPoint · up to 5 files · max 10 MB each</small></label>
+              <input id="f-files" type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt" class="sr-only">
+              <div class="file-list" id="fileList"></div></div>
+            ${area("Any other details?", "details", { rows: 3, ph: "Colours you like, websites you admire, special requests…" })}
+            <div class="f"><label>Review your request</label><dl class="review" id="review"></dl></div>
+            <div class="hero-actions"><button class="btn btn-primary" type="submit">${ic("chat")} Send via WhatsApp</button><button class="btn btn-outline" type="button" data-email-send>${ic("mail")} Send via Email</button></div>
+            <p class="secure-note">${ic("lock")} Files are not uploaded to this website. On phones they are attached automatically when you share to WhatsApp; otherwise attach them in the chat or email that opens.</p>
+          </div>
+          <div class="step-nav"><button class="btn btn-outline" type="button" id="stepBack" hidden>${ic("chevL")} Back</button><span></span><button class="btn btn-primary" type="button" id="stepNext">Next ${ic("arrowR")}</button></div>
+        </form>
+      </div>
+      <aside class="project-aside">
+        <div class="card"><h3 style="margin-bottom:16px">What happens next?</h3><ol class="next-steps">
+          ${[["Send your request", "Through WhatsApp or email in one tap."], ["We review it", "We study your needs and may ask a few questions."], ["Get your quote", "A clear price and timeline, usually within 24 hours."], ["We start building", "Your project begins once you approve."]].map((s, i) => `<li><span class="n">${i + 1}</span><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join("")}</ol></div>
+        <div class="card"><h3 style="margin-bottom:14px">Frequently asked questions</h3><div class="faq">
+          ${QUOTE_FAQ.map(f => `<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">${f[0]}<span class="pm">${ic("x")}</span></button><div class="faq-a">${f[1]}</div></div>`).join("")}</div></div>
+        <div class="card"><h3 style="margin-bottom:8px">Prefer to talk?</h3><p style="margin-bottom:14px">Call or chat with us directly.</p>
+          <div class="hero-actions"><a class="btn btn-outline btn-sm" href="tel:${C.phone}">${ic("phone")} Call</a><a class="btn btn-primary btn-sm" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${ic("chat")} WhatsApp</a></div></div>
+      </aside></div></section>`;
+  }
+
+  /* Project form controller: steps, file uploads, review */
+  const Project = (() => {
+    const MAX_FILES = 5, MAX_SIZE = 10 * 1024 * 1024;
+    const OK_TYPE = /^(image\/(png|jpeg|gif|webp)|application\/pdf|application\/msword|application\/vnd\.openxmlformats-officedocument\.(wordprocessingml\.document|presentationml\.presentation|spreadsheetml\.sheet)|application\/vnd\.ms-(excel|powerpoint)|text\/plain)$/;
+    let step = 0, reached = 0, files = [], urls = [];
+    const form = () => $("#pform");
+    const panels = () => $$("[data-panel]", form());
+    const fmt = n => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
+    function show(n) {
+      if (!form() || n < 0 || n > 3) return;
+      step = n; reached = Math.max(reached, n);
+      panels().forEach(p => { p.hidden = Number(p.dataset.panel) !== n; });
+      $$("#stepper button").forEach((b, i) => { b.classList.toggle("on", i === n); b.classList.toggle("done", i < n); b.disabled = i > reached; });
+      $("#stepBack").hidden = n === 0; $("#stepNext").hidden = n === 3;
+      if (n === 3) review();
+      const top = $("#projectCard").getBoundingClientRect().top + scrollY - 90;
+      if (scrollY > top) window.scrollTo({ top, behavior: prefs.motion === "off" ? "auto" : "smooth" });
+      const f = panels()[n].querySelector("input:not(.hp):not([type=checkbox]):not([type=file]),textarea,select");
+      if (f) f.focus({ preventScroll: true });
+    }
+    function next() { if (validate(panels()[step])) show(step + 1); }
+    function addFiles(list) {
+      for (const f of Array.from(list)) {
+        if (files.length >= MAX_FILES) { toast(`You can attach up to ${MAX_FILES} files.`); break; }
+        if (!OK_TYPE.test(f.type)) { toast(`“${clean(f.name, 40)}” is not a supported file type.`); continue; }
+        if (f.size > MAX_SIZE) { toast(`“${clean(f.name, 40)}” is larger than 10 MB.`); continue; }
+        if (files.some(x => x.name === f.name && x.size === f.size)) continue;
+        files.push(f);
+      }
+      draw();
+    }
+    function draw() {
+      urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+      $("#fileList").innerHTML = files.map((f, i) => {
+        let thumb = `<span class="thumb">${ic("file")}</span>`;
+        if (f.type.startsWith("image/")) { const u = URL.createObjectURL(f); urls.push(u); thumb = `<img class="thumb" src="${u}" alt="">`; }
+        return `<div class="file-item">${thumb}<div class="meta"><b>${esc(f.name)}</b><small>${fmt(f.size)}</small></div><button class="icon-btn" type="button" data-rmfile="${i}" aria-label="Remove ${esc(f.name)}">${ic("x")}</button></div>`;
+      }).join("");
+      if (step === 3) review();
+    }
+    function removeFile(i) { files.splice(i, 1); draw(); }
+    function review() {
+      const v = n => { const el = form().elements[n]; return el ? clean(el.value, 600) : ""; };
+      const feats = $$('input[name="features"]:checked', form()).map(x => x.value);
+      const rows = [["Name", v("name")], ["Phone / WhatsApp", v("phone")], ["Email", v("email")], ["Business", v("business") + (v("btype") ? " (" + v("btype") + ")" : "")], ["Service", v("service")],
+        ["Customers", v("customers")], ["Website should", v("purpose")], ["Problems to solve", v("problems")], ["Features", feats.concat(v("otherfeat") ? [v("otherfeat")] : []).join(", ")],
+        ["Budget", v("budget")], ["Timeline", v("timeline")], ["Files", files.map(f => f.name).join(", ")]];
+      $("#review").innerHTML = rows.filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("");
+    }
+    function init() {
+      step = 0; reached = 0; files = []; urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+      const dz = $("#dropzone"), input = $("#f-files");
+      input.addEventListener("change", () => { addFiles(input.files); input.value = ""; });
+      ["dragenter", "dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
+      ["dragleave", "drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag"); }));
+      dz.addEventListener("drop", e => { if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files); });
+      form().addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName === "INPUT" && step < 3) { e.preventDefault(); next(); } });
+    }
+    function success() {
+      $("#projectCard").innerHTML = `<div class="center" style="padding:30px 10px"><div class="m-ico ok" style="margin:0 auto 18px">${ic("check")}</div>
+        <h3 style="font-size:1.5rem">Thank you! Your request is ready.</h3><p style="max-width:460px;margin:10px auto 0">Please press <b>send</b> in WhatsApp or your email app to deliver it. We'll get back to you with a quote shortly.</p>
+        <div class="hero-actions" style="justify-content:center;margin-top:24px"><a class="btn btn-primary" href="#/home" data-go="home">Back to home</a><button class="btn btn-outline" type="button" data-quote>Start another request</button></div></div>`;
+      files = []; urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+    }
+    return { show, next, init, removeFile, success, step: () => step, files: () => files.slice(), panels };
+  })();
   function notifyForm(d) {
     return `<div class="m-ico bell">${ic("bell")}</div><h3>Get notified: ${d.short}</h3>
       <p>Leave your details and we'll contact you the moment this division launches.</p>
@@ -367,7 +494,8 @@
     let first = null;
     $$("[data-v]", form).forEach(inp => {
       const v = inp.value.trim(), f = inp.closest(".f");
-      const good = v ? RX[inp.dataset.v].test(v) : !inp.required;
+      const rx = RX[inp.dataset.v];
+      const good = v ? (rx ? rx.test(v) : true) : !inp.required;
       f.classList.remove("err"); void f.offsetWidth; f.classList.toggle("err", !good);
       if (!good && !first) first = inp;
     });
@@ -376,34 +504,63 @@
   }
   let lastSend = 0;
   function composeMessage(form) {
-    const g = n => clean(form.elements[n] ? form.elements[n].value : "", n === "msg" ? 800 : 120);
+    const LONG = ["msg", "customers", "purpose", "problems", "details"];
+    const g = n => clean(form.elements[n] && form.elements[n].value !== undefined ? form.elements[n].value : "", LONG.includes(n) ? 600 : 120) || "-";
     if (form.id === "nform") {
       const d = divById(form.dataset.div);
       return { subject: `Launch notification request – ${d ? d.short : ""}`,
         body: `Hello Geneavour Innovations,\n\nPlease notify me when ${d ? d.short : "this service"} launches.\n\nName: ${g("name")}\nEmail: ${g("email")}\nWhatsApp: ${g("phone")}` };
     }
-    return { subject: "Quote request – " + g("service"),
-      body: `Hello Geneavour Innovations,\n\nQuote request:\nName: ${g("name")}\nPhone/WhatsApp: ${g("phone")}\nEmail: ${g("email") || "-"}\nService: ${g("service")}\nBudget: ${g("budget")}\nDetails: ${g("msg") || "-"}` };
+    if (form.id === "cform") {
+      return { subject: "Website enquiry from " + g("name"),
+        body: `Hello Geneavour Innovations,\n\n${g("msg")}\n\nName: ${g("name")}\nPhone/WhatsApp: ${g("phone")}\nEmail: ${g("email")}` };
+    }
+    const feats = $$('input[name="features"]:checked', form).map(x => clean(x.value, 40));
+    const files = Project.files().map(f => clean(f.name, 80));
+    return { subject: "New project request – " + g("business"),
+      body: [
+        "Hello Geneavour Innovations,", "", "*NEW PROJECT REQUEST*", "",
+        "*Contact*", `Name: ${g("name")}`, `Phone/WhatsApp: ${g("phone")}`, `Email: ${g("email")}`, "",
+        "*Business*", `Business: ${g("business")} (${g("btype")})`, `Service needed: ${g("service")}`, `Customers: ${g("customers")}`, "",
+        "*Website needs*", `What the website should do: ${g("purpose")}`, `Problems to solve: ${g("problems")}`,
+        `Features: ${feats.length ? feats.join(", ") : "-"}`, `Other features: ${g("otherfeat")}`, `Budget: ${g("budget")}`, `Timeline: ${g("timeline")}`, "",
+        `Other details: ${g("details")}`,
+        files.length ? `\nFiles (${files.length}): ${files.join(", ")}` : ""
+      ].join("\n") };
   }
   function sendForm(form, via) {
+    if (!form) return;
     if (form.elements.website && form.elements.website.value) { closeModal(); return; } // bot trap
-    if (!validate(form)) return;
+    if (form.id === "pform") {
+      const ps = Project.panels();
+      for (let i = 0; i < ps.length; i++) { if (!validate(ps[i])) { if (i !== Project.step()) { Project.show(i); validate(ps[i]); } return; } }
+    } else if (!validate(form)) return;
     if (Date.now() - lastSend < 8000) { toast("Please wait a few seconds before sending again."); return; }
     lastSend = Date.now();
     const m = composeMessage(form);
-    if (via === "email") location.href = `mailto:${C.email}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
-    else openExternal(waUrl(m.body));
-    const isNotify = form.id === "nform";
+    const files = form.id === "pform" ? Project.files() : [];
+    if (via === "email") {
+      location.href = `mailto:${C.email}?subject=${encodeURIComponent(m.subject)}&body=${encodeURIComponent(m.body)}`;
+      if (files.length) toast("📎 Please attach your files to the email before sending.");
+    } else if (files.length && navigator.canShare && navigator.canShare({ files })) {
+      // Phones: share text + files together, the visitor picks WhatsApp
+      navigator.share({ title: m.subject, text: m.body, files }).catch(() => openExternal(waUrl(m.body)));
+    } else {
+      openExternal(waUrl(m.body));
+      if (files.length) toast("📎 Please attach your files in the WhatsApp chat that opened.");
+    }
+    const kind = form.id;
+    if (kind === "pform") { Project.success(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
     form.reset();
     if ($("#overlay").classList.contains("open")) closeModal();
-    toast(isNotify ? "🔔 Thank you! We'll let you know as soon as it's live." : (via === "email" ? "✉️ Opening your email app…" : "✅ Opening WhatsApp with your request…"));
+    toast(kind === "nform" ? "🔔 Thank you! We'll let you know as soon as it's live." : (via === "email" ? "✉️ Opening your email app…" : "✅ Opening WhatsApp with your message…"));
   }
 
   /* ---------------- Modals for services, tools, posts ---------------- */
-  function soonModal(d, title, sub) {
+  function soonModal(d, title, sub, extra = "") {
     const pct = 20 + ((title.length * 7 + d.id.length * 11) % 45);
     openModal(`<div class="m-ico">${ic("hourglass")}</div><span class="tag tag-soon">Service not active yet</span>
-      <h3 style="margin-top:12px">${esc(title)}</h3><p>${esc(sub)}</p>
+      <h3 style="margin-top:12px">${esc(title)}</h3><p>${esc(sub)}</p>${extra}
       <p style="margin-top:12px">This service is <b>not active at the moment</b>. Our ${d.short} division is being prepared and will open soon. Tap “Notify Me” and we'll contact you when it goes live.</p>
       <div class="progress"><i id="pbar"></i></div><small style="color:var(--muted)">Launch preparation</small>
       <div class="hero-actions" style="margin-top:22px"><button class="btn btn-accent" type="button" data-notify="${d.id}">${ic("bell")} Notify Me</button><a class="btn btn-outline" href="#/service/digital" data-go="service/digital">Explore Active Services</a></div>`, title);
@@ -442,10 +599,13 @@
   }
 
   /* ---------------- Router ---------------- */
-  const ROUTES = ["home", "about", "services", "service", "projects", "industries", "insights", "contact", "demo"];
+  const ROUTES = ["home", "about", "services", "service", "projects", "industries", "insights", "contact", "demo", "quote"];
   function parseRoute() {
-    const raw = decodeURIComponent((location.hash || "").replace(/^#\/?/, "")).slice(0, 60);
-    const [p, a] = raw.split("/");
+    const raw = (location.hash || "").replace(/^#\/?/, "").slice(0, 240);
+    const cut = raw.indexOf("/");
+    const p = cut < 0 ? raw : raw.slice(0, cut);
+    let a = cut < 0 ? "" : raw.slice(cut + 1);
+    try { a = decodeURIComponent(a).slice(0, 80); } catch (e) { a = ""; }
     if (!ROUTES.includes(p)) return ["home"];
     if (p === "service" && !divById(a)) return ["services"];
     if (p === "demo" && !TEMPLATES.some(t => t.id === a)) return ["service", "digital"];
@@ -459,11 +619,12 @@
     window.scrollTo({ top: 0, behavior: "auto" });
     const navKey = p === "service" || p === "demo" ? "services" : p;
     $$("[data-nav]").forEach(a => { const on = a.dataset.nav === navKey; a.classList.toggle("active", on); if (on && a.tagName === "A") a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    const titles = { home: "Engineering Tomorrow, Today", about: "About Us", services: "Services", projects: "Projects", industries: "Industries", insights: "Insights", contact: "Contact" };
+    const titles = { home: "Engineering Tomorrow, Today", about: "About Us", services: "Services", projects: "Projects", industries: "Industries", insights: "Insights", contact: "Contact", quote: "Start Your Project" };
     document.title = "Geneavour Innovations — " + (p === "service" ? divById(arg).short : p === "demo" ? "Live Demo" : titles[p]);
     if (p === "home") Slider.init();
     if (p === "demo") Demos.init(arg, { $, $$, toast, openModal, esc, ic });
     if (p === "projects") initProjects();
+    if (p === "quote") Project.init();
     observe();
   }
 
@@ -481,8 +642,8 @@
     if (t.closest("[data-close]") || t.id === "overlay") { closeModal(); return; }
     if (t.closest("#openSidebar")) { $("#sidebar").classList.contains("open") ? closeSidebar() : openSidebar("menu"); return; }
     if (t.closest("#closeSidebar") || t.id === "backdrop") { closeSidebar(); return; }
-    if (t.closest("#openSettings")) { openSidebar("settings"); return; }
-    if (t.closest("#themeToggle")) { setPref("theme", prefs.theme === "dark" ? "light" : "dark"); toast(prefs.theme === "dark" ? "🌙 Night mode on" : "☀️ Light mode on"); return; }
+    if (t.closest("#sbSettingsBtn")) { setTab("settings"); return; }
+    if (t.closest("#sbTheme")) { setPref("theme", prefs.theme === "dark" ? "light" : "dark"); toast(prefs.theme === "dark" ? "🌙 Night mode on" : "☀️ Light mode on"); return; }
     if (t.closest("#toTop")) { window.scrollTo({ top: 0, behavior: prefs.motion === "off" ? "auto" : "smooth" }); return; }
     const tab = t.closest("[data-tab]"); if (tab) { setTab(tab.dataset.tab); return; }
     const exp = t.closest("[data-expand]");
@@ -492,18 +653,22 @@
     if (t.closest("#resetPrefs")) { prefs = { ...DEFAULTS }; savePrefs(); applyPrefs(); Slider.restart(); toast("Settings reset to default"); return; }
 
     const q = t.closest("[data-quote]");
-    if (q) { e.preventDefault(); closeSidebar(); openModal(quoteForm("Request a Quote", q.dataset.quote || ""), "Request a quote"); return; }
+    if (q) { e.preventDefault(); closeModal(); closeSidebar(); go("quote" + (q.dataset.quote ? "/" + encodeURIComponent(q.dataset.quote) : "")); return; }
+    const rm = t.closest("[data-rmfile]"); if (rm) { Project.removeFile(Number(rm.dataset.rmfile)); return; }
+    const stp = t.closest("#stepper [data-step]"); if (stp && !stp.disabled) { Project.show(Number(stp.dataset.step)); return; }
+    if (t.closest("#stepNext")) { Project.next(); return; }
+    if (t.closest("#stepBack")) { Project.show(Project.step() - 1); return; }
     const nt = t.closest("[data-notify]");
     if (nt) { const d = divById(nt.dataset.notify); if (d) { closeSidebar(); openModal(notifyForm(d), "Get notified"); } return; }
     const g = t.closest("[data-go]");
     if (g) { e.preventDefault(); closeModal(); closeSidebar(); go(g.dataset.go); return; }
-    const sc = t.closest("[data-scroll]"); if (sc) { const el = document.getElementById(sc.dataset.scroll); if (el) el.scrollIntoView({ behavior: "smooth" }); return; }
+    const sc = t.closest("[data-scroll]"); if (sc) { closeModal(); const el = document.getElementById(sc.dataset.scroll); if (el) el.scrollIntoView({ behavior: "smooth" }); return; }
 
     const svc = t.closest("[data-svc]");
     if (svc) {
       const [did, i] = svc.dataset.svc.split(":"); const d = divById(did), s = d && d.services[Number(i)];
       if (!s) return;
-      if (d.active) openModal(quoteForm("Quote: " + s[1], s[1]), "Request a quote");
+      if (d.active) { closeModal(); go("quote/" + encodeURIComponent(s[1])); }
       else soonModal(d, s[1], s[2] + ".");
       return;
     }
@@ -512,8 +677,13 @@
       const [did, i] = tool.dataset.tool.split(":"); const d = divById(did), name = d && d.tools[Number(i)];
       if (!name) return;
       tool.classList.add("pressed"); setTimeout(() => tool.classList.remove("pressed"), 400);
-      if (d.active) toast(`✅ ${name} is part of our active Digital Solutions — request a quote to get started.`);
-      else soonModal(d, name, `${name} services under ${d.short}.`);
+      const info = TOOL_INFO[name] || ["cpu", name + ".", "Projects under " + d.short + "."];
+      const meta = `<div class="tool-meta"><div>${ic("check")}<div><b>What we use it for</b><span>${esc(info[2])}</span></div></div><div>${ic(d.icon)}<div><b>Division</b><span>${d.title}</span></div></div></div>`;
+      if (d.active) {
+        openModal(`<div class="m-ico ok">${ic(info[0])}</div><span class="tag tag-live">Available now</span>
+          <h3 style="margin-top:12px">${esc(name)}</h3><p>${esc(info[1])}</p>${meta}
+          <div class="hero-actions" style="margin-top:22px"><button class="btn btn-primary" type="button" data-quote="${d.short}">Start a project ${ic("arrowR")}</button><button class="btn btn-outline" type="button" data-scroll="templates">See live templates</button></div>`, name);
+      } else soonModal(d, name, info[1], meta);
       return;
     }
     const sel = t.closest("[data-select]"); if (sel) { const on = sel.classList.toggle("selected"); sel.setAttribute("aria-pressed", on); return; }
