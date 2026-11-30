@@ -607,3 +607,18 @@ footer.site li a:hover{color:var(--link);transform:translateX(4px)}
 
 /* ---------- Print ---------- */
 @media print{.site-header,.sidebar,.backdrop,.fab,.scroll-progress,.sl-arrow,.sl-dots{display:none!important}}
+
+/* ---------- Payment badges (MoMo, Visa, Mastercard) ---------- */
+.paylogo{display:inline-grid;place-items:center;height:26px;min-width:46px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:900;letter-spacing:.02em;line-height:1;flex-shrink:0}
+.paylogo--momo{background:#ffcb05;color:#00395d}
+.paylogo--visa{background:#1a1f71;color:#fff;font-style:italic;font-size:13px;letter-spacing:.04em}
+.paylogo--mc{position:relative;background:#fff;border:1px solid var(--line)}
+.paylogo--mc i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;transform:translateY(-50%)}
+.paylogo--mc i:first-child{left:9px;background:#eb001b}
+.paylogo--mc i:last-child{left:19px;background:#f79e1b;opacity:.9}
+.form .feat--pay{align-items:center}
+.feat__txt{display:flex;flex-direction:column;line-height:1.3}
+.feat__txt small{color:var(--muted);font-weight:400;font-size:.78rem}
+.foot-pay{margin-top:14px}
+.foot-pay small{display:block;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:8px}
+.foot-pay span{display:flex;gap:6px;flex-wrap:wrap}

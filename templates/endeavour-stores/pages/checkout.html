@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout · Endeavour Stores</title>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="checkout" data-root="../">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><a href="cart.html">Cart</a><span>/</span><span>Checkout</span></nav>
+        <h1>Secure checkout</h1>
+        <div class="steps"><span class="is-done"><b>1</b> Cart</span><span class="is-current"><b>2</b> Delivery &amp; payment</span><span><b>3</b> Confirmation</span></div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container" id="checkoutArea">
+        <form class="page-grid" id="coForm">
+          <div class="panel">
+            <h2>Delivery details</h2>
+            <div class="row2">
+              <div class="field"><label for="coName">Full name</label><input id="coName" required autocomplete="name"></div>
+              <div class="field"><label for="coPhone">Phone number</label><input id="coPhone" type="tel" required placeholder="024 000 0000" autocomplete="tel"></div>
+            </div>
+            <div class="field"><label for="coEmail">Email (for your receipt)</label><input id="coEmail" type="email" autocomplete="email"></div>
+            <div class="field"><label for="coAddr">Delivery address</label><input id="coAddr" required placeholder="House no., street, landmark" autocomplete="street-address"></div>
+            <div class="row2">
+              <div class="field"><label for="coCity">City</label>
+                <select id="coCity"><option>Accra</option><option>Kumasi</option><option>Takoradi</option><option>Tamale</option><option>Cape Coast</option><option>Ho</option></select></div>
+              <div class="field"><label for="coRegion">Region</label>
+                <select id="coRegion"><option>Greater Accra</option><option>Ashanti</option><option>Western</option><option>Northern</option><option>Central</option><option>Volta</option></select></div>
+            </div>
+
+            <h2 style="margin-top:12px">Payment method</h2>
+            <div class="paygroup" id="payGroup">
+              <label class="payopt"><input type="radio" name="pay" value="momo" checked>
+                <span class="payopt__text">Mobile Money<small>MTN MoMo, Telecel Cash or AirtelTigo Money — approve the prompt on your phone</small></span>
+                <span class="paylogos"><span class="paylogo paylogo--mtn">MoMo</span></span></label>
+              <label class="payopt"><input type="radio" name="pay" value="card">
+                <span class="payopt__text">Visa / Mastercard<small>Pay securely online with your debit or credit card</small></span>
+                <span class="paylogos"><span class="paylogo paylogo--visa">VISA</span><span class="paylogo paylogo--mc" aria-label="Mastercard"><i></i><i></i></span></span></label>
+              <label class="payopt"><input type="radio" name="pay" value="cod">
+                <span class="payopt__text">Cash on delivery<small>Pay the rider when your order arrives</small></span>
+                <span class="paylogos"><span class="paylogo paylogo--cash">GH₵</span></span></label>
+            </div>
+
+            <!-- Mobile Money details -->
+            <div class="paybox" id="payMomo">
+              <div class="row2">
+                <div class="field"><label for="momoNet">Network</label>
+                  <select id="momoNet"><option>MTN MoMo</option><option>Telecel Cash</option><option>AirtelTigo Money</option></select></div>
+                <div class="field"><label for="momoNum">Mobile Money number</label>
+                  <input id="momoNum" type="tel" inputmode="numeric" placeholder="024 000 0000" maxlength="12" autocomplete="off"></div>
+              </div>
+              <p class="paynote"><span data-icon="lock"></span> You’ll get a prompt on this number to approve the payment with your PIN. We will never ask for your PIN.</p>
+            </div>
+
+            <!-- Card details (demo: nothing is sent or stored) -->
+            <div class="paybox" id="payCard" hidden>
+              <div class="field"><label for="cardName">Name on card</label><input id="cardName" autocomplete="off" placeholder="As shown on the card"></div>
+              <div class="field"><label for="cardNum">Card number</label>
+                <div class="cardnum"><input id="cardNum" inputmode="numeric" autocomplete="off" placeholder="4084 0840 8408 4081" maxlength="23"><span class="cardbrand" id="cardBrand"></span></div></div>
+              <div class="row2">
+                <div class="field"><label for="cardExp">Expiry date</label><input id="cardExp" inputmode="numeric" autocomplete="off" placeholder="MM/YY" maxlength="5"></div>
+                <div class="field"><label for="cardCvv">CVV</label><input id="cardCvv" inputmode="numeric" autocomplete="off" placeholder="123" maxlength="4" type="password"></div>
+              </div>
+              <p class="paynote paynote--warn"><span data-icon="lock"></span> Demo store — please don’t enter real card details. In a live store, card payments are handled securely by Paystack and card numbers never touch our website.</p>
+            </div>
+
+            <div class="payerr" id="payErr" role="alert" hidden></div>
+          </div>
+
+          <aside class="panel panel--sticky">
+            <h2>Order summary</h2>
+            <div id="coLines"></div>
+            <div id="coTotals" style="margin-top:10px"></div>
+            <div class="paying-with" id="payingWith"></div>
+            <button class="btn btn--primary btn--block" type="submit" id="placeBtn"><span data-icon="lock"></span> <span id="placeLabel">Place order</span></button>
+            <div class="accepted"><span class="paylogo paylogo--mtn">MoMo</span><span class="paylogo paylogo--visa">VISA</span><span class="paylogo paylogo--mc" aria-label="Mastercard"><i></i><i></i></span><span class="paylogo paylogo--cash">GH₵</span></div>
+            <p class="tiny">Demo store — no payment is taken.</p>
+          </aside>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../scripts/core/utils.js"></script>
+  <script src="../scripts/components/demo-bar.js"></script>
+  <script src="../scripts/core/icons.js"></script>
+  <script src="../scripts/data/products.js"></script>
+  <script src="../scripts/services/theme.js"></script>
+  <script src="../scripts/services/cart.js"></script>
+  <script src="../scripts/services/wishlist.js"></script>
+  <script src="../scripts/components/toast.js"></script>
+  <script src="../scripts/components/overlays.js"></script>
+  <script src="../scripts/components/header.js"></script>
+  <script src="../scripts/components/footer.js"></script>
+  <script src="../scripts/components/product-card.js"></script>
+  <script src="../scripts/components/cart-drawer.js"></script>
+  <script src="../scripts/components/quick-view.js"></script>
+  <script src="../scripts/pages/checkout.js"></script>
+  <script src="../scripts/main.js"></script>
+</body>
+</html>

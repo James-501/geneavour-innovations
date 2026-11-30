@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your cart · Endeavour Stores</title>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="cart" data-root="../">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Cart</span></nav>
+        <h1>Your cart <span id="cartItemCount" style="font-size:.5em;color:var(--muted);font-family:var(--font-body)"></span></h1>
+        <div class="steps"><span class="is-current"><b>1</b> Cart</span><span><b>2</b> Delivery &amp; payment</span><span><b>3</b> Confirmation</span></div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <div id="cartEmpty" class="panel" hidden></div>
+
+        <div class="page-grid" id="cartPage" hidden>
+          <div class="panel">
+            <h2>Items</h2>
+            <div class="cart-table" id="cartItems"></div>
+            <div class="cart-actions">
+              <a class="btn btn--ghost btn--sm" href="shop.html">← Continue shopping</a>
+              <button class="link-btn" id="clearCart">Empty cart</button>
+            </div>
+          </div>
+
+          <aside class="panel panel--sticky">
+            <h2>Order summary</h2>
+            <div class="ship-meter" id="cartMeter"></div>
+            <div id="cartTotals"></div>
+            <form class="promo-code" id="promoForm">
+              <label class="sr-only" for="promoInput">Promo code</label>
+              <input id="promoInput" placeholder="Promo code">
+              <button class="btn btn--ghost btn--sm" type="submit">Apply</button>
+            </form>
+            <a class="btn btn--primary btn--block" href="checkout.html" style="margin-top:12px"><img src="../icons/checkout-lock-icon.png" alt="" class="lock-img"> Proceed to checkout</a>
+            <p class="tiny">Pay with Mobile Money, card or cash on delivery.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../scripts/core/utils.js"></script>
+  <script src="../scripts/components/demo-bar.js"></script>
+  <script src="../scripts/core/icons.js"></script>
+  <script src="../scripts/data/products.js"></script>
+  <script src="../scripts/services/theme.js"></script>
+  <script src="../scripts/services/cart.js"></script>
+  <script src="../scripts/services/wishlist.js"></script>
+  <script src="../scripts/components/toast.js"></script>
+  <script src="../scripts/components/overlays.js"></script>
+  <script src="../scripts/components/header.js"></script>
+  <script src="../scripts/components/footer.js"></script>
+  <script src="../scripts/components/product-card.js"></script>
+  <script src="../scripts/components/cart-drawer.js"></script>
+  <script src="../scripts/components/quick-view.js"></script>
+  <script src="../scripts/pages/cart.js"></script>
+  <script src="../scripts/main.js"></script>
+</body>
+</html>

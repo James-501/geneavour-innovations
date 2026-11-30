@@ -34,7 +34,7 @@
       tools: ["HTML5", "CSS3", "JavaScript", "React", "Node.js", "Paystack / MoMo"],
       faq: [
         ["How long does a business website take?", "A standard business website typically takes 1–3 weeks depending on the number of pages and how ready your content is."],
-        ["Can you integrate Mobile Money payments?", "Yes. E-commerce projects can include Mobile Money and card payments through providers such as Paystack or Flutterwave."],
+        ["Can you integrate Mobile Money and Visa card payments?", "Yes. Online stores can accept Mobile Money (MTN MoMo, Telecel Cash, AirtelTigo Money) and Visa / Mastercard through secure providers such as Paystack or Flutterwave. Try it in our Endeavour Stores template."],
         ["Will my website work on phones?", "Every site we build is fully responsive and tested on mobile, tablet and desktop."],
         ["Do you offer maintenance after launch?", "Yes. We offer ongoing support, updates and hosting guidance after your project goes live."]
       ] },
@@ -110,7 +110,8 @@
   ];
 
   const TEMPLATES = [
-    { id: "shop", name: "ShopNova — E-commerce Store", desc: "A marketplace-style online store with search, categories, product cards and a working shopping cart.", tags: ["E-commerce", "Cart", "Payments-ready"] },
+    { id: "store", name: "Endeavour Stores — Online Store", url: "templates/endeavour-stores/index.html",
+      desc: "A complete online market: departments, search, quick view, wishlist, cart and checkout with MoMo and Visa card payments.", tags: ["E-commerce", "MoMo & Visa", "Wishlist", "6 pages"] },
     { id: "barber", name: "Kings Cut — Barbershop", desc: "A stylish barbershop website with services & prices, gallery and an interactive appointment booking flow.", tags: ["Booking", "Gallery", "Local Business"] },
     { id: "card", name: "Digital Business Card & Landing Page", desc: "A personal landing page with a 3D flip business card, colour themes, save-contact and share buttons.", tags: ["Personal Brand", "vCard", "One-page"] }
   ];
@@ -209,16 +210,22 @@
     ["mail", "Contact form"], ["cart", "Online payments"], ["book", "Blog or news"], ["clock", "Online booking"],
     ["layers", "Photo gallery"], ["share", "Social media links"], ["award", "Customer reviews"], ["chat", "FAQ section"]
   ];
-  const BUSINESS_TYPES = ["Retail / Shop", "Restaurant / Food", "Beauty / Barbering / Salon", "Health / Clinic / Pharmacy", "Education / School", "Church / NGO", "Real Estate", "Engineering / Construction", "Transport / Logistics", "Personal brand / Portfolio", "Other"];
+  const BUSINESS_TYPES = ["E-commerce / Online store / Online market", "Retail / Shop", "Restaurant / Food", "Beauty / Barbering / Salon", "Health / Clinic / Pharmacy", "Education / School", "Church / NGO", "Real Estate", "Engineering / Construction", "Transport / Logistics", "Personal brand / Portfolio", "Other"];
   const QUOTE_FAQ = [
     ["How much does a website cost?", "It depends on the number of pages and the features you need. After reviewing your request we send you a clear quote with no hidden charges."],
     ["How long does it take?", "Most business websites are ready in 1–3 weeks. Online stores and booking systems can take a little longer depending on features."],
     ["What do I need to provide?", "Your logo, a few photos, your contact details and some information about your business. Don't worry if you don't have everything — we can help you prepare content."],
     ["Can you set up my domain and hosting?", "Yes. We can guide you or set up your domain name (e.g. .com or .com.gh) and hosting for you."],
     ["Can I update the website myself later?", "Yes. We can build it so you can make simple updates, or we can handle updates for you with a maintenance plan."],
-    ["How do I pay?", "Payment terms are agreed in your quote. Mobile Money and bank transfer are accepted."]
+    ["How do I pay?", "We accept Mobile Money (MTN MoMo, Telecel Cash, AirtelTigo Money) and Visa / Mastercard. Payment terms are agreed in your quote."],
+    ["Can my online store accept MoMo and card payments?", "Yes. We integrate secure payment gateways such as Paystack so your customers can pay with Mobile Money or Visa / Mastercard."]
+  ];
+  /* How the client prefers to pay Geneavour: [value, label, sub-text, logo class, logo text] */
+  const PAYMENT_METHODS = [
+    ["Mobile Money", "Mobile Money", "MTN MoMo, Telecel Cash, AirtelTigo Money", "momo", "MoMo"],
+    ["Visa / Mastercard", "Visa / Mastercard", "Debit or credit card", "visa", "VISA"]
   ];
 
   window.GI = window.GI || {};
-  Object.assign(window.GI, deepFreeze({ CONTACT, DIVISIONS, TEMPLATES, VALUES, SLIDES, PROCESS, INDUSTRIES, POSTS, TOOL_INFO, FEATURES, BUSINESS_TYPES, QUOTE_FAQ }));
+  Object.assign(window.GI, deepFreeze({ CONTACT, DIVISIONS, TEMPLATES, VALUES, SLIDES, PROCESS, INDUSTRIES, POSTS, TOOL_INFO, FEATURES, BUSINESS_TYPES, QUOTE_FAQ, PAYMENT_METHODS }));
 })();

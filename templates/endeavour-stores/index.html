@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Endeavour Stores</title>
+  <meta name="description" content="Endeavour Stores — fashion, footwear, home, groceries and more, delivered across Ghana.">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-page="home" data-root="./">
+
+  <!-- Header, navigation and footer are drawn by scripts/components/header.js and footer.js -->
+  <div id="site-header"></div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <span class="eyebrow">New season · Up to 40% off</span>
+          <h1>Everything you need,<br><em>delivered with care.</em></h1>
+          <p>Fashion, footwear, kitchen essentials and fresh groceries — hand-picked by the Endeavour team and brought to your door anywhere in Ghana.</p>
+          <div class="hero__cta">
+            <a href="pages/shop.html" class="btn btn--primary">Shop the collection</a>
+            <a href="#deals" class="btn btn--ghost">View today’s deals</a>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>12k+</dt><dd>Happy customers</dd></div>
+            <div><dt>48h</dt><dd>Nationwide delivery</dd></div>
+            <div><dt>4.8★</dt><dd>Average rating</dd></div>
+          </dl>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__card hero__card--a"><img src="images/products/hightop-sneakers.jpg" alt=""></div>
+          <div class="hero__card hero__card--b"><img src="images/products/smartwatch.jpg" alt=""></div>
+          <div class="hero__card hero__card--c"><img src="images/products/black-dress.jpg" alt=""></div>
+          <div class="hero__chip hero__chip--1"><span data-icon="check"></span> Genuine products</div>
+          <div class="hero__chip hero__chip--2"><strong>GH₵ 649</strong><small>Chronograph watch</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST BAR ============ -->
+    <section class="trust">
+      <div class="container trust__inner">
+        <div class="trust__item"><span data-icon="track"></span><div><strong>Fast delivery</strong><small>24–48h in major cities</small></div></div>
+        <div class="trust__item"><span data-icon="lock"></span><div><strong>Secure checkout</strong><small>MoMo, card &amp; cash on delivery</small></div></div>
+        <div class="trust__item"><span data-icon="admin"></span><div><strong>Quality guaranteed</strong><small>Every item inspected</small></div></div>
+        <div class="trust__item"><span data-icon="orders"></span><div><strong>Easy returns</strong><small>7-day hassle-free returns</small></div></div>
+      </div>
+    </section>
+
+    <!-- ============ DEPARTMENTS ============ -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Browse</span>
+            <h2>Shop by department</h2>
+          </div>
+          <a href="pages/shop.html" class="link-arrow">See all products →</a>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED PRODUCTS ============ -->
+    <section class="section section--alt" id="featured">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Hand-picked</span>
+            <h2>Popular right now</h2>
+          </div>
+          <a href="pages/shop.html" class="link-arrow">Browse the full catalogue →</a>
+        </div>
+        <div class="product-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ DEAL OF THE WEEK ============ -->
+    <section class="section" id="deals">
+      <div class="container">
+        <div class="deal">
+          <div class="deal__copy">
+            <span class="eyebrow eyebrow--light">Deal of the week</span>
+            <h2>Chronograph steel watch</h2>
+            <p>Rose-gold case, sapphire-blue dial and a solid steel bracelet. A statement piece at its lowest price this year.</p>
+            <div class="deal__price"><strong>GH₵ 649</strong><s>GH₵ 899</s><span class="pill pill--gold">Save 28%</span></div>
+            <div class="countdown" aria-label="Deal ends in">
+              <div><b id="cdD">00</b><small>Days</small></div>
+              <div><b id="cdH">00</b><small>Hrs</small></div>
+              <div><b id="cdM">00</b><small>Min</small></div>
+              <div><b id="cdS">00</b><small>Sec</small></div>
+            </div>
+            <button class="btn btn--gold" data-add="chrono-watch">Add to cart</button>
+          </div>
+          <div class="deal__img"><img src="images/products/smartwatch.jpg" alt="Chronograph steel watch with blue dial"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MEALS & GROCERIES ============ -->
+    <section class="section section--alt" id="fresh">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Endeavour Kitchen</span>
+            <h2>Hot meals &amp; fresh groceries</h2>
+          </div>
+          <a href="pages/shop.html?cat=Groceries" class="link-arrow">All groceries →</a>
+        </div>
+        <div class="promo-grid">
+          <article class="promo promo--wide">
+            <img src="images/products/jollof-bowl.jpg" alt="Grilled chicken jollof bowl">
+            <div class="promo__body">
+              <span class="pill">Ready in 30 min</span>
+              <h3>Smoky grilled-chicken jollof</h3>
+              <p>Cooked fresh daily and delivered hot within Accra.</p>
+              <button class="btn btn--primary btn--sm" data-add="jollof-bowl">Order now · GH₵ 85</button>
+            </div>
+          </article>
+          <article class="promo">
+            <img src="images/products/fruit-basket.jpg" alt="Fresh fruit basket">
+            <div class="promo__body">
+              <h3>Fruit gift basket</h3>
+              <p>Seasonal fruit, hand-packed.</p>
+              <button class="link-btn" data-add="fruit-basket">Add · GH₵ 180</button>
+            </div>
+          </article>
+          <article class="promo">
+            <img src="images/products/rice-jd-gold.jpg" alt="Premium silky rice 30kg bag">
+            <div class="promo__body">
+              <h3>Premium rice, 30kg</h3>
+              <p>Stock up and save on staples.</p>
+              <button class="link-btn" data-add="premium-rice">Add · GH₵ 720</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head section__head--center">
+          <div>
+            <span class="eyebrow">Reviews</span>
+            <h2>Loved by shoppers across Ghana</h2>
+          </div>
+        </div>
+        <div class="reviews">
+          <figure class="review">
+            <img src="images/ratings/rating-50.png" alt="5 out of 5 stars" class="rating-img">
+            <blockquote>“My sneakers arrived the next morning, boxed perfectly. Endeavour is now my first stop for anything I need.”</blockquote>
+            <figcaption><span class="avatar">AM</span><span><strong>Abena M.</strong><small>East Legon, Accra</small></span></figcaption>
+          </figure>
+          <figure class="review">
+            <img src="images/ratings/rating-50.png" alt="5 out of 5 stars" class="rating-img">
+            <blockquote>“Paid with MoMo in seconds. The cookware set is excellent quality for the price. Highly recommend.”</blockquote>
+            <figcaption><span class="avatar">KO</span><span><strong>Kwame O.</strong><small>Adum, Kumasi</small></span></figcaption>
+          </figure>
+          <figure class="review">
+            <img src="images/ratings/rating-45.png" alt="4.5 out of 5 stars" class="rating-img">
+            <blockquote>“The jollof bowl is the real deal and still hot on delivery. Customer support sorted a size swap quickly too.”</blockquote>
+            <figcaption><span class="avatar">EA</span><span><strong>Efua A.</strong><small>Takoradi</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NEWSLETTER ============ -->
+    <section class="newsletter">
+      <div class="container newsletter__inner">
+        <div>
+          <h2>Get 10% off your first order</h2>
+          <p>Join the Endeavour list for early access to deals and new arrivals. No spam, ever.</p>
+        </div>
+        <form class="newsletter__form" id="newsForm">
+          <label class="sr-only" for="newsEmail">Email address</label>
+          <input id="newsEmail" type="email" placeholder="Your email address" required>
+          <button class="btn btn--gold" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <!-- Core -->
+  <script src="scripts/core/utils.js"></script>
+  <script src="scripts/components/demo-bar.js"></script>
+  <script src="scripts/core/icons.js"></script>
+  <script src="scripts/data/products.js"></script>
+  <!-- Services -->
+  <script src="scripts/services/theme.js"></script>
+  <script src="scripts/services/cart.js"></script>
+  <script src="scripts/services/wishlist.js"></script>
+  <!-- Components -->
+  <script src="scripts/components/toast.js"></script>
+  <script src="scripts/components/overlays.js"></script>
+  <script src="scripts/components/header.js"></script>
+  <script src="scripts/components/footer.js"></script>
+  <script src="scripts/components/product-card.js"></script>
+  <script src="scripts/components/cart-drawer.js"></script>
+  <script src="scripts/components/quick-view.js"></script>
+  <!-- This page -->
+  <script src="scripts/pages/home.js"></script>
+  <!-- Start-up (always last) -->
+  <script src="scripts/main.js"></script>
+</body>
+</html>

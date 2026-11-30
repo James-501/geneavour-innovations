@@ -1,0 +1,88 @@
+/* =========================================================
+   Endeavour Stores — responsive.css
+   Tablet and phone adjustments for every page.
+   ========================================================= */
+
+@media (max-width: 1100px) {
+  .product-grid { grid-template-columns: repeat(3, 1fr); }
+  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+  .action__label { display: none; }
+  .badge-count { left: 24px; }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 900px) {
+  .hero__inner { grid-template-columns: 1fr; padding-top: 40px; }
+  .hero__art { height: 380px; max-width: 520px; width: 100%; margin: 0 auto; }
+  .trust__inner { grid-template-columns: 1fr 1fr; }
+  .trust__item:nth-child(3) { border-left: 0; }
+  .trust__item:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .deal { grid-template-columns: 1fr; }
+  .deal__img { min-height: 280px; order: -1; }
+  .deal__copy { padding: 36px 28px; }
+  .promo-grid { grid-template-columns: 1fr 1fr; }
+  .promo--wide { grid-column: 1 / -1; }
+  .reviews { grid-template-columns: 1fr; }
+  .qv, .page-grid, .contact-grid { grid-template-columns: 1fr; }
+  .panel--sticky { position: static; }
+  .qv__media { min-height: 280px; }
+  .qv__media img { max-height: 280px; }
+  .announce__right { display: none; }
+}
+
+@media (max-width: 720px) {
+  .container { padding: 0 16px; }
+  html { scroll-padding-top: 120px; }
+
+  /* Header */
+  .header__inner .header__menu { display: grid; }
+  .header__inner { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; gap: 10px; }
+  .logo { margin-right: auto; }
+  .logo__text { font-size: 20px; }
+  .logo__mark { width: 34px; height: 34px; }
+  .search { order: 5; flex-basis: 100%; height: 44px; }
+  .search select { display: none; }
+  .header__actions .hide-sm { display: none; }
+  .action { padding: 7px 8px; }
+  .catnav { display: none; }
+  .announce { font-size: 12px; }
+
+  /* Products */
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card__body { padding: 12px; }
+  .card__title { font-size: 13.5px; min-height: 36px; }
+  .price strong { font-size: 16px; }
+  .add-btn { width: 38px; height: 38px; }
+  .card__quick { display: none; }
+  .toolbar__count { display: none; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 22px; padding: 0 16px; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+
+  /* Home */
+  .section { padding: 56px 0; }
+  .hero__stats { gap: 24px; }
+  .hero__art { height: 300px; }
+  .hero__chip--2 { display: none; }
+  .cat-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .trust__item { padding: 16px 10px; gap: 10px; }
+  .trust__item .ico { width: 36px; height: 36px; padding: 8px; }
+  .trust__item small { display: none; }
+  .promo-grid { grid-template-columns: 1fr; }
+  .promo--wide { flex-direction: column; }
+  .promo--wide img { width: 100%; aspect-ratio: 4/3; }
+  .countdown div { width: 60px; }
+  .newsletter__form { flex-direction: column; min-width: 0; }
+  .newsletter__form .btn { width: 100%; }
+
+  /* Pages */
+  .page-banner { padding: 28px 0 24px; }
+  .panel { padding: 20px 16px; }
+  .row2 { grid-template-columns: 1fr; gap: 0; }
+  .cart-table .line { grid-template-columns: 72px 1fr auto; }
+  .cart-table .line img { width: 72px; height: 72px; }
+  .qv__body { padding: 26px 20px; }
+
+  /* Footer */
+  .footer__grid { grid-template-columns: 1fr; gap: 28px; }
+}

@@ -1,0 +1,95 @@
+/* =========================================================
+   Endeavour Stores — home.css
+   Home page only: hero, trust bar, departments, deal,
+   meals promo, reviews and newsletter.
+   ========================================================= */
+
+/* ----- Hero ----- */
+.hero { position: relative; overflow: hidden; background:
+  radial-gradient(900px 420px at 85% 20%, rgba(217,164,65,.20), transparent 60%),
+  radial-gradient(700px 400px at 0% 100%, rgba(14,34,51,.08), transparent 60%), var(--bg); }
+.hero__inner { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
+.hero h1 { font-size: clamp(38px, 5.2vw, 64px); }
+.hero h1 em { font-style: italic; color: var(--gold-2); font-weight: 500; }
+.hero__copy p { font-size: 17.5px; color: var(--muted); max-width: 520px; margin: 20px 0 30px; }
+.hero__cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero__stats { display: flex; gap: 40px; margin: 40px 0 0; padding-top: 28px; border-top: 1px solid var(--line); max-width: 520px; }
+.hero__stats dt { font-family: var(--font-display); font-size: 28px; font-weight: 700; }
+.hero__stats dd { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+
+.hero__art { position: relative; height: 500px; }
+.hero__card { position: absolute; background: var(--img-bg); border-radius: 24px; box-shadow: var(--shadow-lg); overflow: hidden; padding: 14px; }
+.hero__card img { width: 100%; height: 100%; object-fit: contain; }
+.hero__card--a { width: 62%; height: 58%; left: 0; top: 6%; transform: rotate(-4deg); }
+.hero__card--b { width: 50%; height: 56%; right: 0; top: 0; transform: rotate(5deg); padding: 0; }
+.hero__card--b img { object-fit: cover; }
+.hero__card--c { width: 44%; height: 50%; left: 30%; bottom: 0; transform: rotate(-1deg); }
+.hero__chip { position: absolute; background: var(--surface); border-radius: 14px; padding: 11px 15px; box-shadow: var(--shadow-md); font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+.hero__chip .ico { width: 19px; height: 19px; color: var(--success); }
+.hero__chip--1 { left: 2%; bottom: 14%; }
+.hero__chip--2 { right: 0; bottom: 20%; flex-direction: column; align-items: flex-start; gap: 0; }
+.hero__chip--2 strong { font-family: var(--font-display); font-size: 21px; }
+.hero__chip--2 small { color: var(--muted); font-weight: 600; font-size: 12px; }
+
+/* ----- Trust bar ----- */
+.trust { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.trust__inner { display: grid; grid-template-columns: repeat(4, 1fr); }
+.trust__item { display: flex; gap: 14px; align-items: center; padding: 24px 20px; }
+.trust__item + .trust__item { border-left: 1px solid var(--line); }
+.trust__item .ico { width: 42px; height: 42px; padding: 10px; border-radius: 12px; background: rgba(217,164,65,.14); color: var(--gold-2); }
+.trust__item strong { display: block; font-size: 14.5px; }
+.trust__item small { color: var(--muted); font-size: 13px; }
+
+/* ----- Departments ----- */
+.cat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+.cat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 14px 18px; text-align: center; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.cat:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: transparent; }
+.cat__img { aspect-ratio: 1; border-radius: 12px; background: var(--img-bg); overflow: hidden; margin-bottom: 14px; }
+.cat__img img { width: 100%; height: 100%; object-fit: contain; padding: 8px; transition: transform .4s; }
+.cat:hover .cat__img img { transform: scale(1.07); }
+.cat strong { display: block; font-size: 15px; }
+.cat small { color: var(--muted); font-size: 12.5px; }
+
+/* ----- Deal of the week ----- */
+.deal { display: grid; grid-template-columns: 1.1fr 1fr; background: linear-gradient(130deg, #0e2233 0%, #183f57 100%); color: #e7eef5; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-lg); }
+.deal__copy { padding: 56px; }
+.deal h2 { font-size: clamp(30px, 3.6vw, 44px); color: #fff; }
+.deal p { color: #b8c7d3; max-width: 440px; margin: 14px 0 22px; }
+.deal__price { display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+.deal__price strong { font-family: var(--font-display); font-size: 36px; color: #fff; }
+.deal__price s { color: #8ea2b2; }
+.countdown { display: flex; gap: 10px; margin-bottom: 30px; }
+.countdown div { width: 70px; padding: 10px 0; text-align: center; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
+.countdown b { display: block; font-family: var(--font-display); font-size: 26px; color: #fff; font-variant-numeric: tabular-nums; }
+.countdown small { font-size: 11px; color: #9fb3c3; text-transform: uppercase; letter-spacing: .1em; }
+.deal__img { position: relative; min-height: 380px; }
+.deal__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* ----- Meals & groceries promo ----- */
+.promo-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px; }
+.promo { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.promo img { aspect-ratio: 4/3; width: 100%; object-fit: contain; background: var(--img-bg); padding: 12px; }
+.promo--wide { flex-direction: row; }
+.promo--wide img { width: 55%; aspect-ratio: auto; object-fit: cover; padding: 0; }
+.promo__body { padding: 22px; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; justify-content: center; }
+.promo h3 { font-size: 19px; font-family: var(--font-display); font-weight: 600; }
+.promo p { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+
+/* ----- Reviews ----- */
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.review { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+.review .rating-img { height: 18px; align-self: flex-start; }
+.review blockquote { margin: 0; font-size: 16px; line-height: 1.6; flex: 1; }
+.review figcaption { display: flex; align-items: center; gap: 12px; }
+.review figcaption span:last-child { display: flex; flex-direction: column; }
+.review small { color: var(--muted); font-size: 13px; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: var(--gold); display: grid; place-items: center; font-weight: 800; font-size: 14px; }
+
+/* ----- Newsletter ----- */
+.newsletter { background: var(--gold); color: #0e2233; }
+.newsletter__inner { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding-top: 52px; padding-bottom: 52px; flex-wrap: wrap; }
+.newsletter h2 { font-size: clamp(26px, 3vw, 34px); }
+.newsletter p { margin: 8px 0 0; color: #3b3220; }
+.newsletter__form { display: flex; gap: 10px; flex: 1; max-width: 480px; min-width: 280px; }
+.newsletter__form input { flex: 1; min-width: 0; height: 52px; padding: 0 22px; border-radius: 999px; border: 0; background: #fff; color: #15202b; outline: none; }
+.newsletter__form .btn { background: #0e2233; color: #fff; }

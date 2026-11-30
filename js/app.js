@@ -5,7 +5,12 @@
 (function () {
   "use strict";
   const GI = window.GI;
-  const { CONTACT: C, DIVISIONS, TEMPLATES, VALUES, SLIDES, PROCESS, INDUSTRIES, POSTS, TOOL_INFO, FEATURES, BUSINESS_TYPES, QUOTE_FAQ, ICON, Demos } = GI;
+  const { CONTACT: C, DIVISIONS, TEMPLATES, VALUES, SLIDES, PROCESS, INDUSTRIES, POSTS, TOOL_INFO, FEATURES, BUSINESS_TYPES, QUOTE_FAQ, PAYMENT_METHODS, ICON, Demos } = GI;
+  /** Live demo button: full template sites open directly, built-in demos use the router. */
+  const demoBtn = (t, label) => t.url
+    ? `<a class="btn btn-primary btn-sm" href="${t.url}">${label} ${ic("external")}</a>`
+    : `<a class="btn btn-primary btn-sm" href="#/demo/${t.id}" data-go="demo/${t.id}">${label} ${ic("external")}</a>`;
+  const payLogos = () => `<span class="paylogo paylogo--momo">MoMo</span><span class="paylogo paylogo--visa">VISA</span><span class="paylogo paylogo--mc" aria-label="Mastercard"><i></i><i></i></span>`;
 
   /* ---------------- Helpers ---------------- */
   const $ = (s, r = document) => r.querySelector(s);
@@ -151,7 +156,8 @@
       <li><a href="tel:${C.phone}">${ic("phone")} ${C.phonePretty}</a></li>
       <li><a href="${waUrl()}" target="_blank" rel="noopener noreferrer">${ic("chat")} WhatsApp us</a></li>
       <li><a href="mailto:${C.email}">${ic("mail")} ${esc(C.email)}</a></li>
-      <li><a href="#/contact" data-go="contact">${ic("pin")} Esikafoambantem No. 1, Takoradi</a></li>`;
+      <li><a href="#/contact" data-go="contact">${ic("pin")} Esikafoambantem No. 1, Takoradi</a></li>
+      <li class="foot-pay"><small>We accept</small><span>${payLogos()}</span></li>`;
     $("#sbFoot").innerHTML = `<a class="btn btn-outline btn-sm" href="tel:${C.phone}">${ic("phone")} Call</a><a class="btn btn-outline btn-sm" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${ic("chat")} WhatsApp</a>`;
     $("#waFloat").href = waUrl();
     $("#yr").textContent = new Date().getFullYear();
@@ -171,7 +177,7 @@
   const templateCards = () => TEMPLATES.map((t, i) => `<div class="card tpl-card reveal" ${delay(i)}><div class="tpl-thumb">${Demos.thumbs[t.id]}</div>
       <div class="tpl-body"><span class="tag tag-live" style="align-self:flex-start">Live demo</span><h3 style="margin-top:10px">${t.name}</h3><p>${t.desc}</p>
       <div class="mini-tags">${t.tags.map(x => `<span>${x}</span>`).join("")}</div>
-      <div class="row"><a class="btn btn-primary btn-sm" href="#/demo/${t.id}" data-go="demo/${t.id}">Live Demo ${ic("external")}</a><button class="btn btn-outline btn-sm" type="button" data-quote="Template: ${t.name}">Order This</button></div></div></div>`).join("");
+      <div class="row">${demoBtn(t, t.url ? "Open Live Store" : "Live Demo")}<button class="btn btn-outline btn-sm" type="button" data-quote="Template: ${t.name}">Order This</button></div></div></div>`).join("");
   const aboutBlock = () => `<section id="about"><div class="container about-grid">
     <div class="reveal"><span class="eyebrow">About us</span><h2 class="section-title">About Geneavour Innovations</h2>
       <p>Geneavour Innovations is a technology, engineering and innovation company committed to transforming ideas into practical solutions. We bring together creativity, engineering expertise and technological advancement to develop solutions that address real-world challenges and create meaningful value.</p>
@@ -230,7 +236,7 @@
         + `<section ${d.active ? "" : 'class="section-soft"'}><div class="container center">${sectionHead("Technologies & tools", "What we work with", "Tap a tool to check its availability.")}
             <div class="chips reveal" style="justify-content:center;margin-top:28px">${d.tools.map((t, i) => `<button class="tool" type="button" data-tool="${d.id}:${i}"><span class="dot"></span>${t}</button>`).join("")}</div></div></section>`
         + `<section><div class="container">${sectionHead("FAQ", "Frequently asked questions")}
-            <div class="faq" style="margin-top:34px">${d.faq.map((f, i) => `<div class="faq-item reveal" ${delay(i)}><button class="faq-q" type="button" aria-expanded="false">${f[0]}<span class="pm">${ic("x")}</span></button><div class="faq-a">${f[1]}</div></div>`).join("")}</div></div></section>`
+            <div class="faq" style="margin-top:34px">${d.faq.map((f, i) => `<div class="faq-item reveal" ${delay(i)}><button class="faq-q" type="button" aria-expanded="false">${f[0]}<span class="pm">${ic("plus")}</span></button><div class="faq-a">${f[1]}</div></div>`).join("")}</div></div></section>`
         + ctaBand();
     },
     projects() {
@@ -390,6 +396,7 @@
             <div class="f"><label>Features you'd like</label><div class="feat-grid">${FEATURES.map(([icon, label]) => `<label class="feat"><input type="checkbox" name="features" value="${esc(label)}"><span class="fi">${ic(icon)}</span>${label}<span class="ck">${ic("check")}</span></label>`).join("")}</div></div>
             ${field("Other features (optional)", "otherfeat", "", { req: false, ph: "e.g. Live chat, member login, price list…", max: 160 })}
             <div class="f2">${selectField("Budget (GH₵)", "budget", ["Not sure yet", "Under 1,000", "1,000 – 3,000", "3,000 – 10,000", "10,000+"])}${selectField("When do you need it?", "timeline", ["Flexible", "As soon as possible", "Within 2 weeks", "Within 1 month", "In 2–3 months"])}</div>
+            <div class="f"><label>Preferred payment method</label><div class="feat-grid">${PAYMENT_METHODS.map(([v, l, sub, cls, txt], i) => `<label class="feat feat--pay"><input type="radio" name="paymethod" value="${esc(v)}" ${i ? "" : "checked"}><span class="paylogo paylogo--${cls}">${txt}</span><span class="feat__txt">${l}<small>${sub}</small></span><span class="ck">${ic("check")}</span></label>`).join("")}</div></div>
           </div>
           <div class="step-panel" data-panel="3" hidden><h3>Files & final details</h3><p>Upload your logo, photos or documents (optional), then review and send.</p>
             <div class="f"><label>Upload files <span style="color:var(--muted);font-weight:500">(optional — logo, photos, documents)</span></label>
@@ -408,7 +415,7 @@
         <div class="card"><h3 style="margin-bottom:16px">What happens next?</h3><ol class="next-steps">
           ${[["Send your request", "Through WhatsApp or email in one tap."], ["We review it", "We study your needs and may ask a few questions."], ["Get your quote", "A clear price and timeline, usually within 24 hours."], ["We start building", "Your project begins once you approve."]].map((s, i) => `<li><span class="n">${i + 1}</span><div><b>${s[0]}</b><span>${s[1]}</span></div></li>`).join("")}</ol></div>
         <div class="card"><h3 style="margin-bottom:14px">Frequently asked questions</h3><div class="faq">
-          ${QUOTE_FAQ.map(f => `<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">${f[0]}<span class="pm">${ic("x")}</span></button><div class="faq-a">${f[1]}</div></div>`).join("")}</div></div>
+          ${QUOTE_FAQ.map(f => `<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">${f[0]}<span class="pm">${ic("plus")}</span></button><div class="faq-a">${f[1]}</div></div>`).join("")}</div></div>
         <div class="card"><h3 style="margin-bottom:8px">Prefer to talk?</h3><p style="margin-bottom:14px">Call or chat with us directly.</p>
           <div class="hero-actions"><a class="btn btn-outline btn-sm" href="tel:${C.phone}">${ic("phone")} Call</a><a class="btn btn-primary btn-sm" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${ic("chat")} WhatsApp</a></div></div>
       </aside></div></section>`;
@@ -460,7 +467,7 @@
       const feats = $$('input[name="features"]:checked', form()).map(x => x.value);
       const rows = [["Name", v("name")], ["Phone / WhatsApp", v("phone")], ["Email", v("email")], ["Business", v("business") + (v("btype") ? " (" + v("btype") + ")" : "")], ["Service", v("service")],
         ["Customers", v("customers")], ["Website should", v("purpose")], ["Problems to solve", v("problems")], ["Features", feats.concat(v("otherfeat") ? [v("otherfeat")] : []).join(", ")],
-        ["Budget", v("budget")], ["Timeline", v("timeline")], ["Files", files.map(f => f.name).join(", ")]];
+        ["Budget", v("budget")], ["Timeline", v("timeline")], ["Payment method", v("paymethod")], ["Files", files.map(f => f.name).join(", ")]];
       $("#review").innerHTML = rows.filter(r => r[1]).map(r => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("");
     }
     function init() {
@@ -523,7 +530,7 @@
         "*Contact*", `Name: ${g("name")}`, `Phone/WhatsApp: ${g("phone")}`, `Email: ${g("email")}`, "",
         "*Business*", `Business: ${g("business")} (${g("btype")})`, `Service needed: ${g("service")}`, `Customers: ${g("customers")}`, "",
         "*Website needs*", `What the website should do: ${g("purpose")}`, `Problems to solve: ${g("problems")}`,
-        `Features: ${feats.length ? feats.join(", ") : "-"}`, `Other features: ${g("otherfeat")}`, `Budget: ${g("budget")}`, `Timeline: ${g("timeline")}`, "",
+        `Features: ${feats.length ? feats.join(", ") : "-"}`, `Other features: ${g("otherfeat")}`, `Budget: ${g("budget")}`, `Timeline: ${g("timeline")}`, `Preferred payment: ${g("paymethod")}`, "",
         `Other details: ${g("details")}`,
         files.length ? `\nFiles (${files.length}): ${files.join(", ")}` : ""
       ].join("\n") };
@@ -572,7 +579,7 @@
     const all = TEMPLATES.map(t => ({ div: "digital", t })).concat(DIVISIONS.slice(1).map(d => ({ div: d.id, d })));
     const draw = f => {
       $("#plist").innerHTML = all.filter(x => f === "all" || x.div === f).map((x, i) => x.t
-        ? `<div class="card tpl-card reveal in" ${delay(i)}><div class="tpl-thumb">${Demos.thumbs[x.t.id]}</div><div class="tpl-body"><span class="tag tag-live" style="align-self:flex-start">Live demo</span><h3 style="margin-top:10px">${x.t.name}</h3><p>${x.t.desc}</p><div class="row"><a class="btn btn-primary btn-sm" href="#/demo/${x.t.id}" data-go="demo/${x.t.id}">Open Demo ${ic("external")}</a></div></div></div>`
+        ? `<div class="card tpl-card reveal in" ${delay(i)}><div class="tpl-thumb">${Demos.thumbs[x.t.id]}</div><div class="tpl-body"><span class="tag tag-live" style="align-self:flex-start">Live demo</span><h3 style="margin-top:10px">${x.t.name}</h3><p>${x.t.desc}</p><div class="row">${demoBtn(x.t, x.t.url ? "Open Live Store" : "Open Demo")}</div></div></div>`
         : `<div class="card click soon reveal in" data-go="service/${x.d.id}" role="link" tabindex="0"><span class="tag tag-soon">In progress</span><div class="ico">${ic(x.d.icon)}</div><h3>${x.d.title}</h3><p>Projects for this division will be showcased once it goes live.</p><span class="more">View division ${ic("arrowR")}</span></div>`).join("");
     };
     draw("all");

@@ -14,6 +14,8 @@ FOLDER STRUCTURE
   js/demos.js             The 3 live templates (ShopNova store, Kings Cut barbershop, business card)
   js/app.js               Pages, sidebar, settings, slider, forms and security helpers
   assets/images/          Your logo (logo-full.png, logo-mark.png), favicons and banner images
+  templates/endeavour-stores/  Full online-store template (shop, cart, wishlist, checkout with MoMo & Visa)
+                          Products are edited in templates/endeavour-stores/scripts/data/products.js
   .htaccess               Security headers for Apache/cPanel hosting
   _headers                Security headers for Netlify / Cloudflare Pages hosting
 

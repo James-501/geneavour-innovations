@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; help · Endeavour Stores</title>
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body data-page="contact" data-root="../">
+
+  <div id="site-header"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span>/</span><span>Contact &amp; help</span></nav>
+        <h1>How can we help?</h1>
+        <p>Our customer care team is available Monday to Saturday, 8:00am – 8:00pm.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container contact-grid">
+        <div class="contact-cards">
+          <div class="contact-card"><span data-icon="phone"></span><div><strong>Call us</strong><small>0800 ENDEAVOUR · toll free</small></div></div>
+          <div class="contact-card"><img src="../icons/whatsapp.svg" alt="" width="42" height="42"><div><strong>WhatsApp</strong><small>Chat with a real person, fast replies</small></div></div>
+          <div class="contact-card"><span data-icon="mail"></span><div><strong>Email</strong><small>hello@endeavourstores.com</small></div></div>
+          <div class="contact-card"><span data-icon="pin"></span><div><strong>Visit the store</strong><small>14 Liberation Road, Accra</small></div></div>
+        </div>
+
+        <form class="panel" id="contactForm">
+          <h2>Send us a message</h2>
+          <div class="row2">
+            <div class="field"><label for="ctName">Your name</label><input id="ctName" required autocomplete="name"></div>
+            <div class="field"><label for="ctEmail">Email</label><input id="ctEmail" type="email" required autocomplete="email"></div>
+          </div>
+          <div class="field"><label for="ctTopic">Topic</label>
+            <select id="ctTopic"><option>Order enquiry</option><option>Delivery</option><option>Returns &amp; refunds</option><option>Product question</option><option>Other</option></select></div>
+          <div class="field"><label for="ctMsg">Message</label><textarea id="ctMsg" required></textarea></div>
+          <button class="btn btn--primary" type="submit">Send message</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="faq">
+      <div class="container" style="max-width:820px">
+        <div class="section__head section__head--center">
+          <div><span class="eyebrow">FAQ</span><h2>Frequently asked questions</h2></div>
+        </div>
+        <div class="faq">
+          <details open><summary>How long does delivery take?</summary><p>Orders in Accra and Kumasi arrive within 24–48 hours. Other regions usually take 2–4 working days. Hot meals are delivered within Accra in about 30–45 minutes.</p></details>
+          <details><summary>How much is delivery?</summary><p>Delivery is GH₵ 25 per order, and free on orders over GH₵ 500.</p></details>
+          <details><summary>Which payment methods do you accept?</summary><p>Mobile Money (MTN MoMo, Telecel Cash, AirtelTigo), Visa and Mastercard on delivery, and cash on delivery.</p></details>
+          <details><summary>Can I return an item?</summary><p>Yes — unused items in their original packaging can be returned within 7 days. Food and personal-care items cannot be returned for hygiene reasons.</p></details>
+          <details><summary>How do I track my order?</summary><p>We text you a tracking link as soon as your order leaves our warehouse. You can also call or WhatsApp us with your order number.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../scripts/core/utils.js"></script>
+  <script src="../scripts/components/demo-bar.js"></script>
+  <script src="../scripts/core/icons.js"></script>
+  <script src="../scripts/data/products.js"></script>
+  <script src="../scripts/services/theme.js"></script>
+  <script src="../scripts/services/cart.js"></script>
+  <script src="../scripts/services/wishlist.js"></script>
+  <script src="../scripts/components/toast.js"></script>
+  <script src="../scripts/components/overlays.js"></script>
+  <script src="../scripts/components/header.js"></script>
+  <script src="../scripts/components/footer.js"></script>
+  <script src="../scripts/components/product-card.js"></script>
+  <script src="../scripts/components/cart-drawer.js"></script>
+  <script src="../scripts/components/quick-view.js"></script>
+  <script src="../scripts/pages/contact.js"></script>
+  <script src="../scripts/main.js"></script>
+</body>
+</html>
