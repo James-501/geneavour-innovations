@@ -46,7 +46,7 @@ COMMON CHANGES
   Change colours ............. css/style.css → :root (--primary, --accent)
   Reorder page sections ...... js/app.js → landingPage()
 
-  After editing CSS or JS, raise the ?v=7 number in index.html (e.g. ?v=8)
+  After editing CSS or JS, raise the ?v=8 number in index.html (e.g. ?v=9)
   so visitors' browsers load the new version.
 
 ---------------------------------------------------------------------

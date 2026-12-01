@@ -148,7 +148,7 @@
     lastFocus = document.activeElement;
     const m = $("#modal");
     m.innerHTML = `<button class="icon-btn close" data-close aria-label="Close">${ic("x")}</button>` + html;
-    m.setAttribute("aria-label", label);
+    m.setAttribute("aria-label", label); m.classList.remove("modal--wide");
     $("#overlay").classList.add("open"); $("#overlay").setAttribute("aria-hidden", "false");
     document.body.classList.add("locked");
     setTimeout(() => { const f = m.querySelector(".btn"); (f || m).focus({ preventScroll: true }); }, 90);
@@ -270,13 +270,45 @@
       <div class="card motto-card reveal" style="--d:.2s"><h3><span class="set-ic">${ic("bolt")}</span>Our Motto</h3><p style="font-size:1.3rem;font-weight:700">${ABOUT.motto}</p></div>
     </div></div></section>`;
 
-  /** Services: 4 cards (tap for details) + technology chips. */
+  /* ---------- Services explorer ----------
+     Left: a list of services (tabs). Right: details of the selected one.
+     On phones the list becomes a row of swipeable buttons above the details. */
+  const SVC_COLOURS = ["#1d4fc4", "#f47b20", "#0d9488", "#7c3aed", "#16a34a"];
+  /** Which demo project shows each service in action (by service id). */
+  const SVC_EXAMPLE = { website: "barber", landing: "card", ecommerce: "store", webapps: "barber" };
+  let svxIndex = 0;
+
+  function svxPanel(i) {
+    const s = SERVICES[i], col = SVC_COLOURS[i % SVC_COLOURS.length];
+    const ex = PROJECTS.find(p => p.id === SVC_EXAMPLE[s.id]);
+    const exBtn = ex ? (ex.url.startsWith("#")
+      ? `<a class="btn btn-outline" href="${ex.url}" data-go="${ex.url.slice(2)}">${ic("eye")} See an example</a>`
+      : `<a class="btn btn-outline" href="${ex.url}">${ic("eye")} See an example</a>`) : "";
+    return `<div class="svx-body" style="--c:${col}">
+      <div class="svx-top"><span class="svx-big">${ic(s.icon)}</span><span class="svx-num">${String(i + 1).padStart(2, "0")} / ${String(SERVICES.length).padStart(2, "0")}</span></div>
+      <h3>${s.title}</h3><p class="svx-lead">${s.short}</p>
+      <p class="svx-label">What's included</p>
+      <ul class="svx-points">${s.points.map(p => `<li>${ic("check")}<span>${p}</span></li>`).join("")}</ul>
+      <div class="svx-actions"><button class="btn btn-primary" type="button" data-quote="${s.title}">Request a quote ${ic("arrowR")}</button>${exBtn}</div>
+      <div class="svx-nav"><button type="button" class="icon-btn" data-svxstep="-1" aria-label="Previous service">${ic("chevL")}</button><button type="button" class="icon-btn" data-svxstep="1" aria-label="Next service">${ic("chevR")}</button></div>
+    </div>`;
+  }
+  /** Switch the explorer to service number i. */
+  function showService(i, focusTab) {
+    svxIndex = (i + SERVICES.length) % SERVICES.length;
+    $$(".svx-tab").forEach((b, k) => { const on = k === svxIndex; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
+    const panel = $("#svxPanel"); panel.innerHTML = svxPanel(svxIndex);
+    const tab = $$(".svx-tab")[svxIndex];
+    if (tab) { tab.scrollIntoView({ block: "nearest", inline: "center", behavior: prefs.motion === "on" ? "smooth" : "auto" }); if (focusTab) tab.focus({ preventScroll: true }); }
+  }
+
   const servicesBlock = () => `<section id="services" class="section-soft"><div class="container">
-    ${sectionHead("Our services", "What we can build for you", "Focused digital services for small and growing businesses. Tap a service to see what's included.")}
-    <div class="svc-flex">${SERVICES.map((s, i) => `<div class="card click reveal" ${delay(i)} data-service="${s.id}" role="button" tabindex="0">
-      <div class="ico">${ic(s.icon)}</div><h3>${s.title}</h3><p>${s.short}</p>
-      <span class="more">See what's included ${ic("arrowR")}</span></div>`).join("")}</div>
-    </div></section>`;
+    ${sectionHead("Our services", "What we can build for you", "Choose a service to see what's included.")}
+    <div class="svx reveal">
+      <div class="svx-tabs" role="tablist" aria-label="Services">${SERVICES.map((s, i) => `<button class="svx-tab ${i ? "" : "on"}" type="button" role="tab" aria-selected="${!i}" tabindex="${i ? -1 : 0}" data-svx="${i}" style="--c:${SVC_COLOURS[i % SVC_COLOURS.length]}">
+        <span class="svx-ic">${ic(s.icon)}</span><span class="svx-txt"><b>${s.title}</b><small>${s.short}</small></span>${ic("chevR", "svx-chev")}</button>`).join("")}</div>
+      <div class="svx-panel" id="svxPanel" role="tabpanel" aria-live="polite">${svxPanel(0)}</div>
+    </div></div></section>`;
 
   /** Projects: screenshot, demo label, problem solved, features, technologies, live link. */
   const projectsBlock = () => `<section id="projects"><div class="container">
@@ -284,7 +316,7 @@
     <div class="grid g3" style="margin-top:30px">${PROJECTS.map((p, i) => {
       const external = !p.url.startsWith("#");
       return `<article class="card project reveal" ${delay(i)}>
-        <a class="project__shot" href="${p.url}" ${external ? "" : `data-go="${p.url.slice(2)}"`} aria-label="Open ${esc(p.name)}"><img src="${IMG}${p.img}" alt="Screenshot of ${esc(p.name)}" loading="lazy" width="960" height="450"><span class="project__open">${ic("external")} View live demo</span></a>
+        <button class="project__shot" type="button" data-preview="${p.id}" aria-label="Preview ${esc(p.name)}"><img src="${IMG}${p.img}" alt="Screenshot of ${esc(p.name)}" loading="lazy" width="960" height="450"><span class="project__open">${ic("search")} Quick preview</span></button>
         <div class="project__body"><span class="tag tag-soon">${p.type}</span><h3>${p.name}</h3>
           <p><b>Problem it solves:</b> ${p.problem}</p>
           <ul class="project__features">${p.features.map(f => `<li>${ic("check")}${f}</li>`).join("")}</ul>
@@ -296,7 +328,10 @@
   /** How we work: the 5-step process. */
   const processBlock = () => `<section id="process" class="section-soft"><div class="container">
     ${sectionHead("How we work", "From first chat to launch — and beyond", "A simple, clear process that keeps you informed at every step.")}
-    <div class="process" style="margin-top:34px">${PROCESS.map((s, i) => `<div class="step reveal" ${delay(i)}><div class="bubble">${ic(s[0])}<span class="step-n">${i + 1}</span></div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join("")}</div></div></section>`;
+    <div class="process" style="margin-top:34px">${PROCESS.map((s, i) => `<div class="step reveal" ${delay(i)}><div class="bubble">${ic(s[0])}<span class="step-n">${i + 1}</span></div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join("")}</div>
+    <div class="process-cta reveal"><div><b>Ready for step 1?</b><span>Book a consultation and tell us about your business.</span></div>
+      <a class="btn btn-primary" href="${waUrl("Hello Geneavour Innovations, I'd like to book a consultation about a website.")}" target="_blank" rel="noopener noreferrer">${ic("chat")} Book on WhatsApp</a>
+      <a class="btn btn-outline" href="tel:${C.phone}">${ic("phone")} Call us</a></div></div></section>`;
 
   /** Why choose us. */
   const whyBlock = () => `<section id="why"><div class="container">
@@ -309,8 +344,10 @@
     <div class="contact-grid" style="margin-top:30px">
       <div class="cinfo">
         <a class="citem citem--wa reveal" href="${waUrl("Hello Geneavour Innovations, I'd like to ask about a website.")}" target="_blank" rel="noopener noreferrer"><span class="set-ic">${ic("chat")}</span><div><small>WhatsApp (fastest)</small><b>${C.phonePretty}</b></div>${ic("arrowR", "go-arrow")}</a>
-        <a class="citem reveal" style="--d:.05s" ${emailLink()}><span class="set-ic">${ic("mail")}</span><div><small>Email</small><b>${esc(C.email)}</b></div>${ic("arrowR", "go-arrow")}</a>
-        <a class="citem reveal" style="--d:.1s" href="tel:${C.phone}"><span class="set-ic">${ic("phone")}</span><div><small>Phone call · 24/7</small><b>${C.phonePretty}</b></div>${ic("arrowR", "go-arrow")}</a>
+        <div class="citem citem--split reveal" style="--d:.05s"><a class="citem__link" ${emailLink()}><span class="set-ic">${ic("mail")}</span><div><small>Email</small><b>${esc(C.email)}</b></div></a>
+          <button class="copy-btn" type="button" data-copy="${esc(C.email)}" aria-label="Copy email address" title="Copy">${ic("clipboard")}</button></div>
+        <div class="citem citem--split reveal" style="--d:.1s"><a class="citem__link" href="tel:${C.phone}"><span class="set-ic">${ic("phone")}</span><div><small>Phone call · 24/7</small><b>${C.phonePretty}</b></div></a>
+          <button class="copy-btn" type="button" data-copy="${C.phonePretty}" aria-label="Copy phone number" title="Copy">${ic("clipboard")}</button></div>
         <div class="citem reveal" style="--d:.15s"><span class="set-ic">${ic("pin")}</span><div><small>Location</small><b>${C.loc}</b></div></div>
         <div class="citem reveal" style="--d:.2s"><span class="set-ic">${ic("clock")}</span><div><small>Working hours</small><b>${C.hours}</b></div></div>
       </div>
@@ -413,12 +450,20 @@
         <div class="f"><label for="f-service">What do you need? <span class="req">*</span></label>
           <select id="f-service" name="service" data-v="req" required><option value="">Select a service…</option>
           ${serviceOptions().map(o => `<option ${o === preset ? "selected" : ""}>${esc(o)}</option>`).join("")}</select><span class="msg">${MSG.req}</span></div>
-        <fieldset class="f feat-pick"><legend>Features you'd like <span class="opt">(tick any)</span></legend>
-          <div class="fchips">${FEATURES.map(([icon, label]) => `<label class="fchip"><input type="checkbox" name="features" value="${esc(label)}">${ic(icon)}<span>${label}</span></label>`).join("")}</div></fieldset>
+        <div class="f feat-wrap"><span class="flabel">Features you'd like <span class="opt">(optional)</span></span>
+          <button class="feat-toggle" type="button" id="featToggle" aria-expanded="false" aria-controls="featPanel">
+            <span class="feat-toggle__ic">${ic("layers")}</span><span id="featSummary">Choose features for your website</span>
+            <span class="feat-count" id="featCount" hidden>0</span>${ic("chevR", "feat-chev")}</button>
+          <div class="feat-panel" id="featPanel" hidden>
+            <div class="feat-grid">${FEATURES.map(([icon, label]) => `<label class="fopt"><input type="checkbox" name="features" value="${esc(label)}"><span class="fopt__ic">${ic(icon)}</span><span class="fopt__txt">${label}</span><span class="fopt__ck">${ic("check")}</span></label>`).join("")}</div>
+            <div class="feat-actions"><button class="btn btn-outline btn-sm" type="button" id="featClear">Clear all</button><button class="btn btn-primary btn-sm" type="button" id="featDone">${ic("check")} Done</button></div>
+          </div>
+          <div class="feat-selected" id="featSelected"></div></div>
         <div class="f"><label for="f-msg">Your message <span class="req">*</span></label>
-          <textarea id="f-msg" name="msg" rows="4" maxlength="800" data-v="req" required placeholder="e.g. I need a website for my shop in Takoradi with a WhatsApp order button."></textarea><span class="msg">${MSG.req}</span></div>
+          <textarea id="f-msg" name="msg" rows="4" maxlength="800" data-v="req" required placeholder="e.g. I need a website for my shop in Takoradi with a WhatsApp order button."></textarea><span class="msg">${MSG.req}</span>
+          <div class="msg-meta"><span id="draftNote" hidden>${ic("check")} Draft saved on this device · <button type="button" class="link-btn" id="clearDraft">Clear form</button></span><span id="msgCount">0 / 800</span></div></div>
         <div class="hero-actions"><button class="btn btn-primary" type="submit">${ic("chat")} Send via WhatsApp</button><button class="btn btn-outline" type="button" data-email-send>${ic("mail")} Send via Email</button></div>
-        <p class="secure-note">${ic("lock")} Your details go straight to us. Nothing is stored on this website.</p></form>`;
+        <p class="secure-note">${ic("lock")} Your details go straight to us. Nothing is stored on our server — an unsent draft is kept only on your device.</p></form>`;
   }
   /** Check every field; highlight problems and focus the first one. */
   function validate(form) {
@@ -445,9 +490,83 @@
     const body = `Hello Geneavour Innovations,\n\n${g("msg")}\n\nService: ${g("service")}\nFeatures: ${feats.length ? feats.join(", ") : "-"}\nName: ${g("name")}\nPhone/WhatsApp: ${g("phone")}\nEmail: ${g("email")}`;
     if (via === "email") openEmail(subject, body);   // phone: e-mail app · computer: Gmail in the browser
     else openExternal(waUrl(body));
+    Draft.clear();
     $("#enquiryCard").innerHTML = `<div class="center" style="padding:30px 10px"><div class="m-ico ok" style="margin:0 auto 18px">${ic("check")}</div>
       <h3>Thank you, ${esc(g("name").split(" ")[0])}!</h3><p style="max-width:420px;margin:10px auto 0">Your message is ready in ${via === "email" ? (IS_PHONE ? "your email app" : "Gmail") : "WhatsApp"} — just press <b>send</b>. If nothing opened, ${via === "email" ? `email us at <b>${esc(C.email)}</b>` : "allow pop-ups for this site and try again"}. We'll reply as soon as possible.</p>
       <button class="btn btn-outline" type="button" id="newEnquiry" style="margin-top:20px">Send another message</button></div>`;
+  }
+
+  /* ---------- Feature picker helpers ---------- */
+  const Features = {
+    /** Open / close the panel (force = true/false to set it). */
+    toggle(force) {
+      const panel = $("#featPanel"), btn = $("#featToggle"); if (!panel) return;
+      const open = force === undefined ? panel.hidden : force;
+      panel.hidden = !open; btn.setAttribute("aria-expanded", open); btn.classList.toggle("open", open);
+      if (open) { const first = $("input", panel); if (first) first.focus({ preventScroll: true }); }
+    },
+    /** Update the count, the summary text and the chips of chosen features. */
+    refresh() {
+      const picked = $$('#enquiryForm input[name="features"]:checked').map(x => x.value);
+      const cnt = $("#featCount"); if (!cnt) return;
+      cnt.hidden = !picked.length; cnt.textContent = picked.length;
+      $("#featSummary").textContent = picked.length ? `${picked.length} feature${picked.length > 1 ? "s" : ""} selected` : "Choose features for your website";
+      $("#featSelected").innerHTML = picked.map(v => `<span class="fsel">${esc(v)}<button type="button" data-unfeat="${esc(v)}" aria-label="Remove ${esc(v)}">${ic("x")}</button></span>`).join("");
+    },
+    untick(value) { const i = $$('#enquiryForm input[name="features"]').find(x => x.value === value); if (i) i.checked = false; this.refresh(); Draft.saveSoon(); },
+    clear() { $$('#enquiryForm input[name="features"]').forEach(x => { x.checked = false; }); this.refresh(); Draft.saveSoon(); }
+  };
+
+  /** Live "120 / 800" character counter under the message box. */
+  function updateCounter() {
+    const m = $("#f-msg"), c = $("#msgCount"); if (!m || !c) return;
+    c.textContent = `${m.value.length} / 800`; c.classList.toggle("near", m.value.length > 700);
+  }
+
+  /* ---------- Draft auto-save ----------
+     Keeps an unfinished enquiry in the visitor's own browser so it isn't lost
+     if they leave the page. Cleared after sending or with "Clear form". */
+  const Draft = (() => {
+    const KEY = "gi-draft", FIELDS = ["name", "phone", "email", "service", "msg"];
+    let timer;
+    function save() {
+      const f = $("#enquiryForm"); if (!f) return;
+      const d = {}; FIELDS.forEach(n => { d[n] = clean(f.elements[n].value, n === "msg" ? 800 : 120); });
+      d.features = $$('input[name="features"]:checked', f).map(x => x.value);
+      const empty = !FIELDS.some(n => d[n]) && !d.features.length;
+      try { if (empty) localStorage.removeItem(KEY); else localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* ignore */ }
+      const note = $("#draftNote"); if (note) note.hidden = empty;
+    }
+    function restore() {
+      const f = $("#enquiryForm"); if (!f) return;
+      let d = null; try { d = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { d = null; }
+      if (d && typeof d === "object") {
+        FIELDS.forEach(n => { if (typeof d[n] === "string") f.elements[n].value = clean(d[n], n === "msg" ? 800 : 120); });
+        if (!serviceOptions().includes(f.elements.service.value)) f.elements.service.value = "";
+        if (Array.isArray(d.features)) $$('input[name="features"]', f).forEach(x => { x.checked = d.features.includes(x.value); });
+        const note = $("#draftNote"); if (note) note.hidden = false;
+      }
+      Features.refresh(); updateCounter();
+    }
+    function clear() { try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } }
+    return { save, restore, clear, saveSoon: () => { clearTimeout(timer); timer = setTimeout(save, 400); } };
+  })();
+
+  /** Copy text (e-mail / phone) to the clipboard. */
+  async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); toast("📋 Copied: " + text); }
+    catch (e) { toast(text); }
+  }
+
+  /** Large screenshot preview of a project with its details. */
+  function previewProject(id) {
+    const p = PROJECTS.find(x => x.id === id); if (!p) return;
+    const open = p.url.startsWith("#") ? `href="${p.url}" data-go="${p.url.slice(2)}"` : `href="${p.url}"`;
+    openModal(`<div class="pv"><img src="${IMG}${p.img}" alt="Screenshot of ${esc(p.name)}"></div>
+      <span class="tag tag-soon" style="margin-top:16px;display:inline-block">${p.type}</span><h3 style="margin-top:8px">${p.name}</h3><p>${p.problem}</p>
+      <ul class="project__features" style="margin-top:12px">${p.features.map(f => `<li>${ic("check")}${f}</li>`).join("")}</ul>
+      <div class="hero-actions" style="margin-top:20px"><a class="btn btn-primary" ${open}>${ic("external")} Open live demo</a><button class="btn btn-outline" type="button" data-quote="${p.id === "store" ? "E-commerce Websites" : "Website Development"}">Get one like this</button></div>`, p.name);
+    $("#modal").classList.add("modal--wide");
   }
 
   /* =======================================================================
@@ -481,14 +600,14 @@
       $("#app").innerHTML = `<div class="page">${r.demo ? demoPage(r.demo) : landingPage()}</div>`;
       current = r.page;
       if (r.demo) Demos.init(r.demo, { $, $$, toast, esc });
-      else { Slider.init(); watchSections(); }
+      else { Slider.init(); watchSections(); Draft.restore(); }
       observeReveal();
       document.title = r.demo ? "Live Demo — Geneavour Innovations" : "Geneavour Innovations — Websites That Help Businesses Grow";
       scrollToSection(r.demo ? "" : r.section, false);
     } else {
       scrollToSection(r.section, true);
     }
-    if (r.preset) { const sel = $("#f-service"); if (sel && serviceOptions().includes(r.preset)) sel.value = r.preset; }
+    if (r.preset) { const sel = $("#f-service"); if (sel && serviceOptions().includes(r.preset)) { sel.value = r.preset; Draft.save(); } }
   }
   const go = route => { if (location.hash === "#/" + route) render(); else location.hash = "#/" + route; };
 
@@ -562,6 +681,19 @@
     const g = t.closest("[data-go]");
     if (g) { e.preventDefault(); closeModal(); closeSidebar(); go(g.dataset.go); return; }
 
+    // Services explorer
+    const sx = t.closest("[data-svx]"); if (sx) { showService(Number(sx.dataset.svx)); return; }
+    const sxs = t.closest("[data-svxstep]"); if (sxs) { showService(svxIndex + Number(sxs.dataset.svxstep)); return; }
+    // Feature picker
+    if (t.closest("#featToggle")) { Features.toggle(); return; }
+    if (t.closest("#featDone")) { Features.toggle(false); return; }
+    if (t.closest("#featClear")) { Features.clear(); return; }
+    const uf = t.closest("[data-unfeat]"); if (uf) { Features.untick(uf.dataset.unfeat); return; }
+    // Copy e-mail / phone
+    const cp = t.closest("[data-copy]"); if (cp) { copyText(cp.dataset.copy); return; }
+    // Project screenshot → large preview
+    const pv = t.closest("[data-preview]"); if (pv) { previewProject(pv.dataset.preview); return; }
+    if (t.closest("#clearDraft")) { Draft.clear(); $("#enquiryCard").innerHTML = enquiryForm(); toast("Form cleared"); return; }
     // Service card → details pop-up
     const sv = t.closest("[data-service]");
     if (sv) {
@@ -576,28 +708,42 @@
     if (fq) { const it = fq.parentElement, was = it.classList.contains("open"); $$(".faq-item", it.parentElement).forEach(x => { x.classList.remove("open"); $(".faq-q", x).setAttribute("aria-expanded", "false"); }); if (!was) { it.classList.add("open"); fq.setAttribute("aria-expanded", "true"); } return; }
     // Enquiry form buttons
     if (t.closest("[data-email-send]")) { sendEnquiry($("#enquiryForm"), "email"); return; }
-    if (t.closest("#newEnquiry")) { $("#enquiryCard").innerHTML = enquiryForm(); return; }
+    if (t.closest("#newEnquiry")) { $("#enquiryCard").innerHTML = enquiryForm(); Features.refresh(); updateCounter(); return; }
+    // Click outside the feature panel closes it
+    if (!t.closest(".feat-wrap") && $("#featPanel") && !$("#featPanel").hidden) Features.toggle(false);
   });
 
   document.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "enquiryForm") sendEnquiry(e.target, "whatsapp"); });
   document.addEventListener("change", e => {
+    if (e.target.name === "features") { Features.refresh(); Draft.saveSoon(); }
+    if (e.target.id === "f-service") Draft.saveSoon();
     if (e.target.id === "setContrast") setPref("contrast", e.target.checked ? "on" : "off");
     if (e.target.id === "setWa") setPref("wa", e.target.checked ? "on" : "off");
     if (e.target.id === "setMotion") setPref("motion", e.target.checked ? "on" : "off");
   });
   // Remove the red error style as soon as the visitor edits a field
-  document.addEventListener("input", e => { const f = e.target.closest && e.target.closest(".f.err"); if (f) f.classList.remove("err"); });
+  document.addEventListener("input", e => {
+    const f = e.target.closest && e.target.closest(".f.err"); if (f) f.classList.remove("err");
+    if (e.target.id === "f-msg") updateCounter();
+    if (e.target.closest && e.target.closest("#enquiryForm")) Draft.saveSoon();
+  });
 
   document.addEventListener("keydown", e => {
     if (e.key === "Escape") {
       if ($("#overlay").classList.contains("open")) closeModal();
       else if ($("#sidebar").classList.contains("open")) { closeSidebar(); $("#openSidebar").focus(); }
+      else if ($("#featPanel") && !$("#featPanel").hidden) { Features.toggle(false); $("#featToggle").focus(); }
       return;
     }
     if (e.key === "Tab") {
       if ($("#overlay").classList.contains("open")) trapFocus(e, $("#modal"));
       else if ($("#sidebar").classList.contains("open")) trapFocus(e, $("#sidebar"));
     }
+    // Arrow keys move between service tabs
+    if (e.target.classList && e.target.classList.contains("svx-tab") && /^Arrow(Up|Down|Left|Right)$/.test(e.key)) {
+      e.preventDefault(); showService(svxIndex + (/Up|Left/.test(e.key) ? -1 : 1), true); return;
+    }
+    if (e.key === "Escape" && $("#featPanel") && !$("#featPanel").hidden) { Features.toggle(false); $("#featToggle").focus(); return; }
     // Cards act like buttons for keyboard users
     if ((e.key === "Enter" || e.key === " ") && e.target.matches('.card[tabindex="0"]')) { e.preventDefault(); e.target.click(); }
   });
