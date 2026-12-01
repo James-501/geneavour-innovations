@@ -45,7 +45,6 @@
         </div>
         <div class="container footer__bottom">
           <span>© ${new Date().getFullYear()} Endeavour Stores. All rights reserved.</span>
-          <span class="pay-methods"><span>MTN MoMo</span><span>Telecel Cash</span><span>Visa</span><span>Mastercard</span><span>Cash on delivery</span></span>
         </div>
       </footer>`;
   }

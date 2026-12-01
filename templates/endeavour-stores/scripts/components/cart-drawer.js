@@ -74,7 +74,7 @@
               <a class="btn btn--ghost" href="${ES.url("pages/cart.html")}">View cart</a>
               <a class="btn btn--primary" href="${ES.url("pages/checkout.html")}"><img src="${ES.url("icons/checkout-lock-icon.png")}" alt="" class="lock-img"> Checkout</a>
             </div>
-            <p class="tiny">Pay with Mobile Money, card or cash on delivery.</p>
+            <p class="tiny">You pay when your order is delivered.</p>
           </div>
         </aside>`);
       render();

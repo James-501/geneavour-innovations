@@ -15,8 +15,8 @@
       '<span class="demo-bar__tag">Live demo</span>' +
       '<span class="demo-bar__text">Online store template by <b>Geneavour Innovations</b> — products, prices and reviews are samples.</span>' +
       '<span class="demo-bar__links">' +
-        '<a href="' + home + '#/service/digital">← Back to Geneavour</a>' +
-        '<a class="demo-bar__cta" href="' + home + '#/quote/' + encodeURIComponent("Template: Endeavour Stores — Online Store") + '">Get a store like this</a>' +
+        '<a href="' + home + '#/projects">← Back to Geneavour projects</a>' +
+        '<a class="demo-bar__cta" href="' + home + '#/contact/' + encodeURIComponent("E-commerce Websites") + '">Get a store like this</a>' +
       '</span>' +
     '</div>';
   document.body.insertBefore(bar, document.body.firstChild);

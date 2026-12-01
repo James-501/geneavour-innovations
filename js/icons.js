@@ -1,4 +1,10 @@
-/* Geneavour Innovations — inline SVG icon set (stroke icons, 24x24) */
+/* =========================================================================
+   Geneavour Innovations — js/icons.js
+   Line icons (24×24, drawn with the current text colour).
+   Use one anywhere in app.js with:  ic("globe")
+   To add an icon: add  name:'<path d="..."/>'  below (paths from any
+   24×24 stroke icon set, e.g. Lucide or Feather, work as-is).
+   ========================================================================= */
 (function () {
   "use strict";
   const ICON = {

@@ -1,4 +1,10 @@
 <!DOCTYPE html>
+<!-- =========================================================================
+     Geneavour Innovations — index.html
+     The page shell: header, side menu, footer and empty <main>.
+     The page content itself is built by js/app.js from the text in js/data.js.
+     To change wording, edit js/data.js. To change colours, edit css/style.css.
+     ========================================================================= -->
 <html lang="en" data-theme="light" data-accent="brand" data-size="m">
 <head>
   <meta charset="UTF-8">
@@ -7,27 +13,27 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' data: blob: file:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; manifest-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#ffffff">
-  <title>Geneavour Innovations — Engineering Tomorrow, Today</title>
-  <meta name="description" content="Geneavour Innovations: digital solutions, electrical engineering, design & simulation, emerging technologies and R&D. Takoradi, Ghana.">
-  <meta property="og:title" content="Geneavour Innovations — Engineering Tomorrow, Today">
-  <meta property="og:description" content="Technology, engineering and innovation solutions from Takoradi, Ghana.">
+  <title>Geneavour Innovations — Websites That Help Businesses Grow</title>
+  <meta name="description" content="Geneavour Innovations builds professional websites, online stores and web applications for businesses in Takoradi and across Ghana.">
+  <meta property="og:title" content="Geneavour Innovations — Websites That Help Businesses Grow">
+  <meta property="og:description" content="Professional websites, online stores and web applications from Takoradi, Ghana.">
   <meta property="og:image" content="assets/images/logo-full.png">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="js/theme-init.js?v=4"></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/theme-init.js?v=5"></script>
 </head>
 <body>
   <a class="sr-only" href="#app">Skip to content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- ============ HEADER ============ -->
+  <!-- ============ HEADER: ☰ menu button, logo, main links (filled by app.js), quote button ============ -->
   <header class="site-header" id="siteHeader">
     <div class="container nav">
       <button class="icon-btn burger" id="openSidebar" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
-      <a class="logo" href="#/home" data-go="home" aria-label="Geneavour Innovations home">
+      <a class="logo" href="#/home" data-section="home" aria-label="Geneavour Innovations home">
         <span class="logo-tile"><img src="assets/images/logo-mark.png" alt="" width="78" height="36"></span>
         <span class="logo-text">GENEAVOUR<small>INNOVATIONS</small></span>
       </a>
@@ -42,7 +48,7 @@
   <div class="backdrop" id="backdrop"></div>
   <aside class="sidebar" id="sidebar" aria-label="Menu and settings" aria-hidden="true" inert>
     <div class="sb-head">
-      <a class="sb-logo" href="#/home" data-go="home" aria-label="Geneavour Innovations home"><img src="assets/images/logo-full.png" alt="Geneavour Innovations — Engineering Tomorrow, Today" width="150" height="88"></a>
+      <a class="sb-logo" href="#/home" data-section="home" aria-label="Geneavour Innovations home"><img src="assets/images/logo-full.png" alt="Geneavour Innovations — Engineering Tomorrow, Today" width="150" height="88"></a>
       <button class="icon-btn" id="closeSidebar" type="button" aria-label="Close menu">
         <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
@@ -76,12 +82,11 @@
     <div class="container">
       <div class="fgrid">
         <div>
-          <a class="footer-logo" href="#/home" data-go="home" aria-label="Geneavour Innovations home"><img src="assets/images/logo-full.png" alt="Geneavour Innovations — Engineering Tomorrow, Today" width="220" height="130"></a>
-          <p style="color:var(--muted);margin-top:16px;font-size:.92rem;max-width:330px">Engineering Tomorrow, Today. Technology, engineering and innovation solutions from Takoradi, Ghana.</p>
+          <a class="footer-logo" href="#/home" data-section="home" aria-label="Geneavour Innovations home"><img src="assets/images/logo-full.png" alt="Geneavour Innovations — Engineering Tomorrow, Today" width="220" height="130"></a>
+          <p style="color:var(--muted);margin-top:16px;font-size:.92rem;max-width:330px">Professional websites, online stores and web applications for businesses in Takoradi and across Ghana.</p>
         </div>
-        <div><h4>Company</h4><ul>
-          <li><a href="#/about" data-go="about">About Us</a></li><li><a href="#/projects" data-go="projects">Projects</a></li>
-          <li><a href="#/industries" data-go="industries">Industries</a></li><li><a href="#/insights" data-go="insights">Insights</a></li></ul></div>
+        <!-- Footer link lists are filled in by js/app.js (buildChrome) -->
+        <div><h4>Quick links</h4><ul id="footLinks"></ul></div>
         <div><h4>Services</h4><ul id="footServices"></ul></div>
         <div><h4>Contact</h4><ul id="footContact"></ul></div>
       </div>
@@ -101,10 +106,10 @@
   <div class="overlay" id="overlay" aria-hidden="true"><div class="modal" id="modal" role="dialog" aria-modal="true" tabindex="-1"></div></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- Scripts (order matters) -->
-  <script src="js/icons.js?v=4" defer></script>
-  <script src="js/data.js?v=4" defer></script>
-  <script src="js/demos.js?v=4" defer></script>
-  <script src="js/app.js?v=4" defer></script>
+  <!-- Scripts (order matters): icons → content → demos → app. Change ?v= number after editing to clear visitors' caches. -->
+  <script src="js/icons.js?v=5" defer></script>
+  <script src="js/data.js?v=5" defer></script>
+  <script src="js/demos.js?v=5" defer></script>
+  <script src="js/app.js?v=5" defer></script>
 </body>
 </html>
