@@ -32,7 +32,7 @@
     phonePretty: "+233 59 425 1418",     // how the number is displayed
     email: emailParts.join("@"),
     loc: "Takoradi, Ghana",              // public location — city only
-    hours: "Mon – Sat · 8:00am – 6:00pm"
+    hours: "Open 24/7"
   };
 
   /* -------------------------------------------------------------------------
@@ -44,7 +44,7 @@
   const SLIDES = [
     { img: "hero-home.svg", badge: "Engineering Tomorrow, Today",
       title: 'We build websites that help <span class="grad">businesses grow.</span>',
-      text: "Professional websites, online stores and web applications designed to help businesses establish a strong digital presence.",
+      text: "Professional websites, landing pages, online stores and web applications designed to help businesses establish a strong digital presence.",
       actions: [["Get Started", "scroll", "contact", "btn-primary"], ["Explore Our Work", "scroll", "projects", "btn-ghost-light"]] },
     { img: "hero-digital.svg", badge: "Live demo projects",
       title: "See what we can build for your business.",
@@ -60,6 +60,9 @@
     { id: "website", icon: "globe", title: "Website Development",
       short: "Business websites, portfolio websites and corporate websites.",
       points: ["Looks great on phones, tablets and laptops", "Fast-loading pages", "WhatsApp, call and e-mail buttons", "Basic search-engine (SEO) setup"] },
+    { id: "landing", icon: "target", title: "Landing Pages",
+      short: "Focused one-page websites for products, services, events and campaigns.",
+      points: ["One page with a clear call to action", "Eye-catching hero and sections", "WhatsApp and contact buttons that turn visitors into customers", "Quick to build and easy to share"] },
     { id: "ecommerce", icon: "cart", title: "E-commerce Websites",
       short: "Online stores, product catalogues and shopping carts.",
       points: ["Product catalogue with categories and search", "Shopping cart and wishlist", "Orders sent to you by WhatsApp", "Easy to add or update products"] },
@@ -120,7 +123,7 @@
      ------------------------------------------------------------------------- */
   const WHY = [
     ["mobile", "Mobile-first", "Most of your customers use phones, so every site is designed for small screens first."],
-    ["chat", "Direct communication", "Talk to us directly on WhatsApp — no call centres, quick replies."],
+    ["phone", "Direct communication", "Reach us directly on WhatsApp or by phone call — any time, 24/7."],
     ["clipboard", "Clear quotes", "You know the price and the timeline before any work begins."],
     ["heart", "Support after launch", "We help you with updates and questions after your website goes live."]
   ];
@@ -135,7 +138,7 @@
       "At Geneavour Innovations, we believe the future is not simply something to anticipate; it is something to create."
     ],
     mission: "To harness the power of technology and creativity to develop solutions that help individuals and businesses grow and prepare for the future.",
-    vision: "To become a trusted technology partner that helps businesses across Ghana and beyond succeed in the digital world.",
+    vision: "To shape the future of technology and engineering by developing intelligent systems, advanced products and transformative technologies that redefine how the world operates.",
     motto: "Engineering Tomorrow, Today."
   };
   const VALUES = [
@@ -146,16 +149,28 @@
   ];
 
   /* -------------------------------------------------------------------------
-     9. FAQ (shown in the contact section). Format: [question, answer]
+     9. FEATURES a client can tick in the enquiry form. Format: [icon, label]
+     ------------------------------------------------------------------------- */
+  const FEATURES = [
+    ["mail", "Contact form"], ["user", "Login form"], ["lock", "User accounts & authentication"],
+    ["cart", "Online payments"], ["clock", "Online booking"], ["box", "Shopping cart"],
+    ["layers", "Photo gallery"], ["book", "Blog / news"], ["chart", "Admin dashboard"],
+    ["chat", "WhatsApp chat button"], ["share", "Social media links"], ["award", "Customer reviews"],
+    ["file", "FAQ section"], ["search", "SEO (Google search)"]
+  ];
+
+  /* -------------------------------------------------------------------------
+     10. FAQ (shown in the contact section). Format: [question, answer]
      ------------------------------------------------------------------------- */
   const FAQ = [
     ["How much does a website cost?", "It depends on the number of pages and features you need. Send us a message and we'll give you a clear quote."],
     ["How long does it take?", "Most business websites are ready in 1–3 weeks, depending on the size of the site and how quickly content is ready."],
     ["What do I need to provide?", "Your logo, a few photos and some information about your business. We can help you prepare the text."],
-    ["Can you update my website later?", "Yes. We offer support and maintenance after your website goes live."]
+    ["Can you update my website later?", "Yes. We offer support and maintenance after your website goes live."],
+    ["When can I contact you?", "Any time — we're available 24/7 on WhatsApp and by phone call."]
   ];
 
   /* Make everything available to app.js and demos.js as window.GI.* */
   window.GI = window.GI || {};
-  Object.assign(window.GI, deepFreeze({ CONTACT, SLIDES, SERVICES, TOOLS, PROJECTS, PROCESS, WHY, ABOUT, VALUES, FAQ }));
+  Object.assign(window.GI, deepFreeze({ CONTACT, SLIDES, SERVICES, TOOLS, PROJECTS, PROCESS, WHY, ABOUT, VALUES, FEATURES, FAQ }));
 })();

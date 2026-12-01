@@ -46,7 +46,7 @@ COMMON CHANGES
   Change colours ............. css/style.css → :root (--primary, --accent)
   Reorder page sections ...... js/app.js → landingPage()
 
-  After editing CSS or JS, raise the ?v=5 number in index.html (e.g. ?v=6)
+  After editing CSS or JS, raise the ?v=6 number in index.html (e.g. ?v=7)
   so visitors' browsers load the new version.
 
 ---------------------------------------------------------------------
@@ -54,7 +54,7 @@ HOW THE ENQUIRY FORM WORKS
 ---------------------------------------------------------------------
   Nothing is stored on the website. When a visitor presses
   "Send via WhatsApp" (or "Send via Email"), their WhatsApp / email app
-  opens with the message already written, addressed to the number and
+  (or Gmail in the browser) opens with the message already written, addressed to the number and
   email in js/data.js. The form checks every field, has a hidden spam-bot
   trap and a short wait between sends.
 

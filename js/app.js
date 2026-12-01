@@ -28,7 +28,7 @@
 (function () {
   "use strict";
   const GI = window.GI;
-  const { CONTACT: C, SLIDES, SERVICES, TOOLS, PROJECTS, PROCESS, WHY, ABOUT, VALUES, FAQ, ICON, Demos } = GI;
+  const { CONTACT: C, SLIDES, SERVICES, TOOLS, PROJECTS, PROCESS, WHY, ABOUT, VALUES, FEATURES, FAQ, ICON, Demos } = GI;
 
   /* =======================================================================
      1. HELPERS & SECURITY
@@ -49,6 +49,9 @@
   const IMG = "assets/images/";
   const bgStyle = img => `style="background-image:url('${IMG}${img}')"`;
   const waUrl = text => "https://wa.me/" + C.wa + (text ? "?text=" + encodeURIComponent(text) : "");
+  /** Opens a new e-mail to us in Gmail (in the browser) with subject and message filled in. */
+  const gmailUrl = (subject = "Website enquiry", body = "Hello Geneavour Innovations,\n\n") =>
+    "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(C.email) + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
   /** Open an outside link safely in a new tab. */
   const openExternal = url => { const w = window.open(url, "_blank", "noopener,noreferrer"); if (w) w.opener = null; };
   /** Section header (small label, title, optional intro). */
@@ -135,7 +138,8 @@
       <button class="btn btn-primary btn-block" type="button" data-quote>${ic("file")} Request a Quote</button>
       <a class="btn btn-outline btn-block" style="margin-top:10px" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${ic("chat")} Chat on WhatsApp</a>`;
     $("#sbSettings").innerHTML = `
-      <div class="sb-label" style="margin-top:4px">Display</div>
+      <button class="sb-back" type="button" data-tab="menu">${ic("chevL")} Back to menu</button>
+      <div class="sb-label">Display settings</div>
       <div class="set-row"><div class="lbl"><span class="set-ic">${ic("moon")}</span><div><b>Night mode</b><small>Dark colours, easier at night</small></div></div>
         <label class="switch"><input type="checkbox" id="setTheme" aria-label="Night mode"><span></span></label></div>
       <div class="set-row"><div class="lbl"><span class="set-ic">${ic("motion")}</span><div><b>Animations</b><small>Motion & slide effects</small></div></div>
@@ -151,9 +155,10 @@
     t.checked = prefs.theme === "dark"; $("#setMotion").checked = prefs.motion === "on";
     $$("#sbSettings button[data-size]").forEach(b => { const on = b.dataset.size === prefs.size; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   }
+  /** Show the menu list or the settings panel inside the side menu. */
   function setTab(tab) {
-    $$(".sb-tabs button").forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
     $("#sbMenu").hidden = tab !== "menu"; $("#sbSettings").hidden = tab !== "settings";
+    $("#sbSettingsBtn").setAttribute("aria-pressed", tab === "settings");
   }
   function openSidebar(tab = "menu") {
     setTab(tab);
@@ -178,7 +183,8 @@
     $("#footServices").innerHTML = SERVICES.map(s => `<li><a href="#/services" data-section="services">${s.title}</a></li>`).join("");
     $("#footContact").innerHTML = `
       <li><a href="${waUrl()}" target="_blank" rel="noopener noreferrer">${ic("chat")} WhatsApp ${C.phonePretty}</a></li>
-      <li><a href="mailto:${C.email}">${ic("mail")} ${esc(C.email)}</a></li>
+      <li><a href="${gmailUrl()}" target="_blank" rel="noopener noreferrer">${ic("mail")} ${esc(C.email)}</a></li>
+      <li><a href="tel:${C.phone}">${ic("phone")} Call ${C.phonePretty}</a></li>
       <li><a href="#/contact" data-section="contact">${ic("pin")} ${C.loc}</a></li>`;
     $("#sbFoot").innerHTML = `<a class="btn btn-outline btn-sm" href="tel:${C.phone}">${ic("phone")} Call</a><a class="btn btn-outline btn-sm" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${ic("chat")} WhatsApp</a>`;
     $("#waFloat").href = waUrl("Hello Geneavour Innovations, I'd like to ask about a website.");
@@ -201,6 +207,7 @@
     <div class="reveal"><span class="eyebrow">About us</span><h2 class="section-title">About Geneavour Innovations</h2>
       ${ABOUT.intro.slice(0, -1).map(p => `<p>${p}</p>`).join("")}
       <div class="quote">“${ABOUT.intro[ABOUT.intro.length - 1]}”</div>
+      <h3 class="values-title">Our Core Values</h3>
       <div class="values-mini">${VALUES.map(v => `<div>${ic(v[0])}<span><b>${v[1]}</b>${v[2]}</span></div>`).join("")}</div></div>
     <div class="mv">
       <div class="card reveal"><h3><span class="set-ic">${ic("target")}</span>Our Mission</h3><p>${ABOUT.mission}</p></div>
@@ -211,17 +218,17 @@
   /** Services: 4 cards (tap for details) + technology chips. */
   const servicesBlock = () => `<section id="services" class="section-soft"><div class="container">
     ${sectionHead("Our services", "What we can build for you", "Focused digital services for small and growing businesses. Tap a service to see what's included.")}
-    <div class="grid g4" style="margin-top:44px">${SERVICES.map((s, i) => `<div class="card click reveal" ${delay(i)} data-service="${s.id}" role="button" tabindex="0">
+    <div class="svc-flex">${SERVICES.map((s, i) => `<div class="card click reveal" ${delay(i)} data-service="${s.id}" role="button" tabindex="0">
       <div class="ico">${ic(s.icon)}</div><h3>${s.title}</h3><p>${s.short}</p>
       <span class="more">See what's included ${ic("arrowR")}</span></div>`).join("")}</div>
-    <div class="center reveal" style="margin-top:46px"><p class="tools-label">Technologies we use</p>
+    <div class="center reveal" style="margin-top:30px"><p class="tools-label">Technologies we use</p>
       <div class="chips" style="justify-content:center">${Object.keys(TOOLS).map(t => `<button class="tool" type="button" data-tool="${esc(t)}"><span class="dot"></span>${t}</button>`).join("")}</div></div>
     </div></section>`;
 
   /** Projects: screenshot, demo label, problem solved, features, technologies, live link. */
   const projectsBlock = () => `<section id="projects"><div class="container">
     ${sectionHead("Our projects", "See our work in action", "Live demonstration projects you can click through. These are demos, not paid client projects.")}
-    <div class="grid g3" style="margin-top:44px">${PROJECTS.map((p, i) => {
+    <div class="grid g3" style="margin-top:30px">${PROJECTS.map((p, i) => {
       const external = !p.url.startsWith("#");
       return `<article class="card project reveal" ${delay(i)}>
         <a class="project__shot" href="${p.url}" ${external ? "" : `data-go="${p.url.slice(2)}"`} aria-label="Open ${esc(p.name)}"><img src="${IMG}${p.img}" alt="Screenshot of ${esc(p.name)}" loading="lazy" width="960" height="450"><span class="project__open">${ic("external")} View live demo</span></a>
@@ -236,27 +243,27 @@
   /** How we work: the 5-step process. */
   const processBlock = () => `<section id="process" class="section-soft"><div class="container">
     ${sectionHead("How we work", "From first chat to launch — and beyond", "A simple, clear process that keeps you informed at every step.")}
-    <div class="process" style="margin-top:48px">${PROCESS.map((s, i) => `<div class="step reveal" ${delay(i)}><div class="bubble">${ic(s[0])}<span class="step-n">${i + 1}</span></div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join("")}</div></div></section>`;
+    <div class="process" style="margin-top:34px">${PROCESS.map((s, i) => `<div class="step reveal" ${delay(i)}><div class="bubble">${ic(s[0])}<span class="step-n">${i + 1}</span></div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join("")}</div></div></section>`;
 
   /** Why choose us. */
   const whyBlock = () => `<section id="why"><div class="container">
     ${sectionHead("Why choose us", "A partner who cares about your results")}
-    <div class="grid g4" style="margin-top:44px">${WHY.map((w, i) => `<div class="card reveal" ${delay(i)}><div class="ico">${ic(w[0])}</div><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join("")}</div></div></section>`;
+    <div class="grid g4" style="margin-top:30px">${WHY.map((w, i) => `<div class="card reveal" ${delay(i)}><div class="ico">${ic(w[0])}</div><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join("")}</div></div></section>`;
 
   /** Contact: WhatsApp, e-mail, call, location + short enquiry form + FAQ. */
   const contactBlock = () => `<section id="contact" class="section-soft"><div class="container">
-    ${sectionHead("Contact us", "Let's build your website", "Send a WhatsApp message, an e-mail, or fill in the short form below. We usually reply the same day.")}
-    <div class="contact-grid" style="margin-top:44px">
+    ${sectionHead("Contact us", "Let's build your website", "WhatsApp us, call us, send an e-mail, or fill in the short form below. We're available 24/7.")}
+    <div class="contact-grid" style="margin-top:30px">
       <div class="cinfo">
         <a class="citem citem--wa reveal" href="${waUrl("Hello Geneavour Innovations, I'd like to ask about a website.")}" target="_blank" rel="noopener noreferrer"><span class="set-ic">${ic("chat")}</span><div><small>WhatsApp (fastest)</small><b>${C.phonePretty}</b></div>${ic("arrowR", "go-arrow")}</a>
-        <a class="citem reveal" style="--d:.05s" href="mailto:${C.email}"><span class="set-ic">${ic("mail")}</span><div><small>Email</small><b>${esc(C.email)}</b></div>${ic("arrowR", "go-arrow")}</a>
-        <a class="citem reveal" style="--d:.1s" href="tel:${C.phone}"><span class="set-ic">${ic("phone")}</span><div><small>Call</small><b>${C.phonePretty}</b></div>${ic("arrowR", "go-arrow")}</a>
+        <a class="citem reveal" style="--d:.05s" href="${gmailUrl()}" target="_blank" rel="noopener noreferrer"><span class="set-ic">${ic("mail")}</span><div><small>Email (opens Gmail)</small><b>${esc(C.email)}</b></div>${ic("arrowR", "go-arrow")}</a>
+        <a class="citem reveal" style="--d:.1s" href="tel:${C.phone}"><span class="set-ic">${ic("phone")}</span><div><small>Phone call · 24/7</small><b>${C.phonePretty}</b></div>${ic("arrowR", "go-arrow")}</a>
         <div class="citem reveal" style="--d:.15s"><span class="set-ic">${ic("pin")}</span><div><small>Location</small><b>${C.loc}</b></div></div>
-        <div class="citem reveal" style="--d:.2s"><span class="set-ic">${ic("clock")}</span><div><small>Hours</small><b>${C.hours}</b></div></div>
+        <div class="citem reveal" style="--d:.2s"><span class="set-ic">${ic("clock")}</span><div><small>Working hours</small><b>${C.hours}</b></div></div>
       </div>
       <div class="card reveal" id="enquiryCard">${enquiryForm()}</div>
     </div>
-    <div class="faq" style="margin-top:56px"><h3 class="center" style="margin-bottom:18px">Frequently asked questions</h3>
+    <div class="faq" style="margin-top:40px"><h3 class="center" style="margin-bottom:18px">Frequently asked questions</h3>
       ${FAQ.map(f => `<div class="faq-item"><button class="faq-q" type="button" aria-expanded="false">${f[0]}<span class="pm">${ic("plus")}</span></button><div class="faq-a">${f[1]}</div></div>`).join("")}</div>
     </div></section>`;
 
@@ -353,9 +360,11 @@
         <div class="f"><label for="f-service">What do you need? <span class="req">*</span></label>
           <select id="f-service" name="service" data-v="req" required><option value="">Select a service…</option>
           ${serviceOptions().map(o => `<option ${o === preset ? "selected" : ""}>${esc(o)}</option>`).join("")}</select><span class="msg">${MSG.req}</span></div>
+        <fieldset class="f feat-pick"><legend>Features you'd like <span class="opt">(tick any)</span></legend>
+          <div class="fchips">${FEATURES.map(([icon, label]) => `<label class="fchip"><input type="checkbox" name="features" value="${esc(label)}">${ic(icon)}<span>${label}</span></label>`).join("")}</div></fieldset>
         <div class="f"><label for="f-msg">Your message <span class="req">*</span></label>
           <textarea id="f-msg" name="msg" rows="4" maxlength="800" data-v="req" required placeholder="e.g. I need a website for my shop in Takoradi with a WhatsApp order button."></textarea><span class="msg">${MSG.req}</span></div>
-        <div class="hero-actions"><button class="btn btn-primary" type="submit">${ic("chat")} Send via WhatsApp</button><button class="btn btn-outline" type="button" data-email-send>${ic("mail")} Send via Email</button></div>
+        <div class="hero-actions"><button class="btn btn-primary" type="submit">${ic("chat")} Send via WhatsApp</button><button class="btn btn-outline" type="button" data-email-send>${ic("mail")} Send via Gmail</button></div>
         <p class="secure-note">${ic("lock")} Your details go straight to us. Nothing is stored on this website.</p></form>`;
   }
   /** Check every field; highlight problems and focus the first one. */
@@ -379,11 +388,11 @@
     lastSend = Date.now();
     const g = n => clean(form.elements[n].value, n === "msg" ? 800 : 120) || "-";
     const subject = "Website enquiry – " + g("service");
-    const body = `Hello Geneavour Innovations,\n\n${g("msg")}\n\nService: ${g("service")}\nName: ${g("name")}\nPhone/WhatsApp: ${g("phone")}\nEmail: ${g("email")}`;
-    if (via === "email") location.href = `mailto:${C.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    else openExternal(waUrl(body));
+    const feats = $$('input[name="features"]:checked', form).map(x => clean(x.value, 40));
+    const body = `Hello Geneavour Innovations,\n\n${g("msg")}\n\nService: ${g("service")}\nFeatures: ${feats.length ? feats.join(", ") : "-"}\nName: ${g("name")}\nPhone/WhatsApp: ${g("phone")}\nEmail: ${g("email")}`;
+    openExternal(via === "email" ? gmailUrl(subject, body) : waUrl(body));   // Gmail compose or WhatsApp, in a new tab
     $("#enquiryCard").innerHTML = `<div class="center" style="padding:30px 10px"><div class="m-ico ok" style="margin:0 auto 18px">${ic("check")}</div>
-      <h3>Thank you, ${esc(g("name").split(" ")[0])}!</h3><p style="max-width:420px;margin:10px auto 0">Your message is ready in ${via === "email" ? "your email app" : "WhatsApp"} — just press <b>send</b>. We'll reply as soon as possible.</p>
+      <h3>Thank you, ${esc(g("name").split(" ")[0])}!</h3><p style="max-width:420px;margin:10px auto 0">Your message is ready in ${via === "email" ? "Gmail" : "WhatsApp"} — just press <b>send</b>. If nothing opened, allow pop-ups for this site and try again. We'll reply as soon as possible.</p>
       <button class="btn btn-outline" type="button" id="newEnquiry" style="margin-top:20px">Send another message</button></div>`;
   }
 
@@ -478,7 +487,7 @@
     if (t.closest("[data-close]") || t.id === "overlay") { closeModal(); return; }
     if (t.closest("#openSidebar")) { $("#sidebar").classList.contains("open") ? closeSidebar() : openSidebar("menu"); return; }
     if (t.closest("#closeSidebar") || t.id === "backdrop") { closeSidebar(); return; }
-    if (t.closest("#sbSettingsBtn")) { setTab("settings"); return; }
+    if (t.closest("#sbSettingsBtn")) { setTab($("#sbSettings").hidden ? "settings" : "menu"); return; }
     if (t.closest("#sbTheme")) { setPref("theme", prefs.theme === "dark" ? "light" : "dark"); return; }
     if (t.closest("#toTop")) { window.scrollTo({ top: 0, behavior: prefs.motion === "off" ? "auto" : "smooth" }); return; }
     const tab = t.closest("[data-tab]"); if (tab) { setTab(tab.dataset.tab); return; }
