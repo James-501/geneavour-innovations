@@ -75,18 +75,6 @@
   ];
 
   /* -------------------------------------------------------------------------
-     4. TECHNOLOGIES WE USE — tap a tool on the site to see this description.
-     Format: "Name": [icon, what it is, what we use it for]
-     ------------------------------------------------------------------------- */
-  const TOOLS = {
-    "HTML5": ["file", "The standard language that structures every web page.", "Fast, accessible, search-engine-friendly pages."],
-    "CSS3": ["palette", "The styling language for layouts, colours, fonts and animations.", "Designs that adapt perfectly to phones, tablets and laptops."],
-    "JavaScript": ["bolt", "The programming language that makes websites interactive.", "Menus, sliders, forms, shopping carts and booking forms."],
-    "Responsive Design": ["mobile", "Building pages that fit every screen size.", "Making sure your customers can use your site on any phone."],
-    "Git & GitHub": ["layers", "Version control and free website hosting.", "Keeping your project safe and publishing it online."]
-  };
-
-  /* -------------------------------------------------------------------------
      5. PROJECTS / PORTFOLIO
      Be honest: label demos as "Demo project" and paid work as "Client project".
      Fields: id, name, type, image (assets/images), problem it solves,
@@ -172,5 +160,5 @@
 
   /* Make everything available to app.js and demos.js as window.GI.* */
   window.GI = window.GI || {};
-  Object.assign(window.GI, deepFreeze({ CONTACT, SLIDES, SERVICES, TOOLS, PROJECTS, PROCESS, WHY, ABOUT, VALUES, FEATURES, FAQ }));
+  Object.assign(window.GI, deepFreeze({ CONTACT, SLIDES, SERVICES, PROJECTS, PROCESS, WHY, ABOUT, VALUES, FEATURES, FAQ }));
 })();

@@ -28,7 +28,7 @@
 (function () {
   "use strict";
   const GI = window.GI;
-  const { CONTACT: C, SLIDES, SERVICES, TOOLS, PROJECTS, PROCESS, WHY, ABOUT, VALUES, FEATURES, FAQ, ICON, Demos } = GI;
+  const { CONTACT: C, SLIDES, SERVICES, PROJECTS, PROCESS, WHY, ABOUT, VALUES, FEATURES, FAQ, ICON, Demos } = GI;
 
   /* =======================================================================
      1. HELPERS & SECURITY
@@ -49,9 +49,24 @@
   const IMG = "assets/images/";
   const bgStyle = img => `style="background-image:url('${IMG}${img}')"`;
   const waUrl = text => "https://wa.me/" + C.wa + (text ? "?text=" + encodeURIComponent(text) : "");
-  /** Opens a new e-mail to us in Gmail (in the browser) with subject and message filled in. */
-  const gmailUrl = (subject = "Website enquiry", body = "Hello Geneavour Innovations,\n\n") =>
+  /* E-MAIL LINKS
+     Phones:    a mailto: link opens the phone's e-mail app (the Gmail app on most
+                Android phones) with the address, subject and message filled in.
+                Gmail's website ignores pre-filled messages on phones, so it is not used there.
+     Computers: Gmail opens in a new browser tab with everything filled in. */
+  const IS_PHONE = /Android|iPhone|iPad|iPod|Mobile|Opera Mini|IEMobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  const DEFAULT_SUBJECT = "Website enquiry", DEFAULT_BODY = "Hello Geneavour Innovations,\n\n";
+  const gmailUrl = (subject = DEFAULT_SUBJECT, body = DEFAULT_BODY) =>
     "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(C.email) + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  const mailtoUrl = (subject = DEFAULT_SUBJECT, body = DEFAULT_BODY) =>
+    "mailto:" + C.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  /** href + target attributes for an e-mail link, right for the visitor's device. */
+  const emailLink = () => IS_PHONE ? `href="${mailtoUrl()}"` : `href="${gmailUrl()}" target="_blank" rel="noopener noreferrer"`;
+  /** Open a new e-mail with the given subject/body on any device. */
+  function openEmail(subject, body) {
+    if (IS_PHONE) location.href = mailtoUrl(subject, body);
+    else openExternal(gmailUrl(subject, body));
+  }
   /** Open an outside link safely in a new tab. */
   const openExternal = url => { const w = window.open(url, "_blank", "noopener,noreferrer"); if (w) w.opener = null; };
   /** Section header (small label, title, optional intro). */
@@ -65,8 +80,19 @@
      allowed list before use.
      ======================================================================= */
   const PREF_KEY = "gi-prefs";
-  const DEFAULTS = Object.freeze({ theme: "light", motion: "on", size: "m", accent: "brand" });
-  const ALLOWED = Object.freeze({ theme: ["light", "dark"], motion: ["on", "off"], size: ["s", "m", "l"], accent: ["brand"] });
+  const DEFAULTS = Object.freeze({ theme: "light", motion: "on", size: "m", accent: "brand", contrast: "off", wa: "on" });
+  const ALLOWED = Object.freeze({
+    theme: ["light", "dark", "auto"],              // auto = follow the phone/computer setting
+    motion: ["on", "off"],                         // animations
+    size: ["s", "m", "l"],                         // text size
+    accent: ["brand", "teal", "indigo", "emerald"],// button & highlight colour
+    contrast: ["off", "on"],                       // high-contrast text and borders
+    wa: ["on", "off"]                              // floating WhatsApp button
+  });
+  const ACCENTS = { brand: "#1d4fc4", teal: "#0e7490", indigo: "#4f46e5", emerald: "#047857" };
+  const darkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  /** The theme actually shown ("auto" resolves to light or dark). */
+  const shownTheme = () => prefs.theme === "auto" ? (darkQuery && darkQuery.matches ? "dark" : "light") : prefs.theme;
   function loadPrefs() {
     const p = { ...DEFAULTS };
     if (document.documentElement.classList.contains("no-motion")) p.motion = "off";
@@ -80,9 +106,10 @@
   const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) { /* ignore */ } };
   function applyPrefs() {
     const r = document.documentElement;
-    r.dataset.theme = prefs.theme; r.dataset.accent = prefs.accent; r.dataset.size = prefs.size;
+    r.dataset.theme = shownTheme(); r.dataset.accent = prefs.accent; r.dataset.size = prefs.size;
+    r.dataset.contrast = prefs.contrast; r.dataset.wa = prefs.wa;
     r.classList.toggle("no-motion", prefs.motion === "off");
-    const dark = prefs.theme === "dark", tt = $("#sbTheme");
+    const dark = shownTheme() === "dark", tt = $("#sbTheme");
     tt.innerHTML = ic(dark ? "sun" : "moon") + `<span>${dark ? "Light mode" : "Night mode"}</span>`;
     tt.setAttribute("aria-pressed", dark);
     const meta = $('meta[name="theme-color"]'); if (meta) meta.content = dark ? "#0a1020" : "#ffffff";
@@ -92,6 +119,21 @@
     if (!ALLOWED[key] || !ALLOWED[key].includes(value)) return;
     prefs[key] = value; savePrefs(); applyPrefs();
     if (key === "motion") Slider.restart();
+  }
+
+  /** Re-apply when the device switches light/dark (only matters for "Auto"). */
+  if (darkQuery && darkQuery.addEventListener) darkQuery.addEventListener("change", () => { if (prefs.theme === "auto") applyPrefs(); });
+
+  /** Share the website with the phone's share sheet (or copy the link on computers). */
+  async function shareSite() {
+    const url = location.origin + location.pathname;
+    if (navigator.share) { try { await navigator.share({ title: C.company, text: "Professional websites from Geneavour Innovations", url }); } catch (e) { /* cancelled */ } }
+    else copyLink();
+  }
+  async function copyLink() {
+    const url = location.origin + location.pathname;
+    try { await navigator.clipboard.writeText(url); toast("🔗 Website link copied"); }
+    catch (e) { toast("Link: " + url); }
   }
 
   /* =======================================================================
@@ -139,20 +181,33 @@
       <a class="btn btn-outline btn-block" style="margin-top:10px" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${ic("chat")} Chat on WhatsApp</a>`;
     $("#sbSettings").innerHTML = `
       <button class="sb-back" type="button" data-tab="menu">${ic("chevL")} Back to menu</button>
-      <div class="sb-label">Display settings</div>
-      <div class="set-row"><div class="lbl"><span class="set-ic">${ic("moon")}</span><div><b>Night mode</b><small>Dark colours, easier at night</small></div></div>
-        <label class="switch"><input type="checkbox" id="setTheme" aria-label="Night mode"><span></span></label></div>
+      <div class="sb-label">Appearance</div>
+      <div class="set-block"><div class="lbl"><span class="set-ic">${ic("moon")}</span><div><b>Theme</b><small>Light, dark, or follow your device</small></div></div>
+        <div class="seg seg--full" role="group" aria-label="Theme">${[["light", "sun", "Light"], ["dark", "moon", "Dark"], ["auto", "mobile", "Auto"]].map(([v, i, l]) => `<button type="button" data-themeopt="${v}">${ic(i)} ${l}</button>`).join("")}</div></div>
+      <div class="set-block"><div class="lbl"><span class="set-ic">${ic("palette")}</span><div><b>Accent colour</b><small>Buttons and highlights</small></div></div>
+        <div class="swatches">${Object.entries(ACCENTS).map(([k, c]) => `<button type="button" data-accent="${k}" aria-label="${k} colour" title="${k}" style="background:${c}"></button>`).join("")}</div></div>
+      <div class="set-block"><div class="lbl"><span class="set-ic">${ic("type")}</span><div><b>Text size</b><small>Make reading easier</small></div></div>
+        <div class="seg seg--full" role="group" aria-label="Text size">${["s", "m", "l"].map(s => `<button type="button" data-size="${s}" aria-label="Text size ${s.toUpperCase()}">${{ s: "A-", m: "A", l: "A+" }[s]}</button>`).join("")}</div></div>
+      <div class="sb-label">Accessibility</div>
+      <div class="set-row"><div class="lbl"><span class="set-ic">${ic("eye")}</span><div><b>High contrast</b><small>Stronger text and borders</small></div></div>
+        <label class="switch"><input type="checkbox" id="setContrast" aria-label="High contrast"><span></span></label></div>
       <div class="set-row"><div class="lbl"><span class="set-ic">${ic("motion")}</span><div><b>Animations</b><small>Motion & slide effects</small></div></div>
         <label class="switch"><input type="checkbox" id="setMotion" aria-label="Animations"><span></span></label></div>
-      <div class="set-row"><div class="lbl"><span class="set-ic">${ic("type")}</span><div><b>Text size</b><small>Adjust reading size</small></div></div>
-        <div class="seg" role="group" aria-label="Text size">${["s", "m", "l"].map(s => `<button type="button" data-size="${s}" aria-label="Text size ${s.toUpperCase()}">${{ s: "A-", m: "A", l: "A+" }[s]}</button>`).join("")}</div></div>
-      <button class="btn btn-outline btn-block" type="button" id="resetPrefs" style="margin-top:16px">${ic("refresh")} Reset to default</button>
+      <div class="set-row"><div class="lbl"><span class="set-ic">${ic("chat")}</span><div><b>WhatsApp button</b><small>Floating chat button</small></div></div>
+        <label class="switch"><input type="checkbox" id="setWa" aria-label="Show WhatsApp button"><span></span></label></div>
+      <div class="sb-label">Share</div>
+      <div class="set-actions"><button class="btn btn-outline btn-sm" type="button" id="shareSite">${ic("share")} Share site</button><button class="btn btn-outline btn-sm" type="button" id="copyLink">${ic("clipboard")} Copy link</button></div>
+      <button class="btn btn-outline btn-block" type="button" id="resetPrefs" style="margin-top:14px">${ic("refresh")} Reset to default</button>
       <p class="secure-note" style="margin-top:16px">${ic("lock")} Settings are saved only on this device.</p>`;
     syncSettingsUI();
   }
   function syncSettingsUI() {
-    const t = $("#setTheme"); if (!t) return;
-    t.checked = prefs.theme === "dark"; $("#setMotion").checked = prefs.motion === "on";
+    if (!$("#setMotion")) return;
+    $("#setMotion").checked = prefs.motion === "on";
+    $("#setContrast").checked = prefs.contrast === "on";
+    $("#setWa").checked = prefs.wa === "on";
+    $$("#sbSettings [data-themeopt]").forEach(b => { const on = b.dataset.themeopt === prefs.theme; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    $$("#sbSettings [data-accent]").forEach(b => { const on = b.dataset.accent === prefs.accent; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
     $$("#sbSettings button[data-size]").forEach(b => { const on = b.dataset.size === prefs.size; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
   }
   /** Show the menu list or the settings panel inside the side menu. */
@@ -183,7 +238,7 @@
     $("#footServices").innerHTML = SERVICES.map(s => `<li><a href="#/services" data-section="services">${s.title}</a></li>`).join("");
     $("#footContact").innerHTML = `
       <li><a href="${waUrl()}" target="_blank" rel="noopener noreferrer">${ic("chat")} WhatsApp ${C.phonePretty}</a></li>
-      <li><a href="${gmailUrl()}" target="_blank" rel="noopener noreferrer">${ic("mail")} ${esc(C.email)}</a></li>
+      <li><a ${emailLink()}>${ic("mail")} ${esc(C.email)}</a></li>
       <li><a href="tel:${C.phone}">${ic("phone")} Call ${C.phonePretty}</a></li>
       <li><a href="#/contact" data-section="contact">${ic("pin")} ${C.loc}</a></li>`;
     $("#sbFoot").innerHTML = `<a class="btn btn-outline btn-sm" href="tel:${C.phone}">${ic("phone")} Call</a><a class="btn btn-outline btn-sm" href="${waUrl()}" target="_blank" rel="noopener noreferrer">${ic("chat")} WhatsApp</a>`;
@@ -221,8 +276,6 @@
     <div class="svc-flex">${SERVICES.map((s, i) => `<div class="card click reveal" ${delay(i)} data-service="${s.id}" role="button" tabindex="0">
       <div class="ico">${ic(s.icon)}</div><h3>${s.title}</h3><p>${s.short}</p>
       <span class="more">See what's included ${ic("arrowR")}</span></div>`).join("")}</div>
-    <div class="center reveal" style="margin-top:30px"><p class="tools-label">Technologies we use</p>
-      <div class="chips" style="justify-content:center">${Object.keys(TOOLS).map(t => `<button class="tool" type="button" data-tool="${esc(t)}"><span class="dot"></span>${t}</button>`).join("")}</div></div>
     </div></section>`;
 
   /** Projects: screenshot, demo label, problem solved, features, technologies, live link. */
@@ -256,7 +309,7 @@
     <div class="contact-grid" style="margin-top:30px">
       <div class="cinfo">
         <a class="citem citem--wa reveal" href="${waUrl("Hello Geneavour Innovations, I'd like to ask about a website.")}" target="_blank" rel="noopener noreferrer"><span class="set-ic">${ic("chat")}</span><div><small>WhatsApp (fastest)</small><b>${C.phonePretty}</b></div>${ic("arrowR", "go-arrow")}</a>
-        <a class="citem reveal" style="--d:.05s" href="${gmailUrl()}" target="_blank" rel="noopener noreferrer"><span class="set-ic">${ic("mail")}</span><div><small>Email (opens Gmail)</small><b>${esc(C.email)}</b></div>${ic("arrowR", "go-arrow")}</a>
+        <a class="citem reveal" style="--d:.05s" ${emailLink()}><span class="set-ic">${ic("mail")}</span><div><small>Email</small><b>${esc(C.email)}</b></div>${ic("arrowR", "go-arrow")}</a>
         <a class="citem reveal" style="--d:.1s" href="tel:${C.phone}"><span class="set-ic">${ic("phone")}</span><div><small>Phone call · 24/7</small><b>${C.phonePretty}</b></div>${ic("arrowR", "go-arrow")}</a>
         <div class="citem reveal" style="--d:.15s"><span class="set-ic">${ic("pin")}</span><div><small>Location</small><b>${C.loc}</b></div></div>
         <div class="citem reveal" style="--d:.2s"><span class="set-ic">${ic("clock")}</span><div><small>Working hours</small><b>${C.hours}</b></div></div>
@@ -364,7 +417,7 @@
           <div class="fchips">${FEATURES.map(([icon, label]) => `<label class="fchip"><input type="checkbox" name="features" value="${esc(label)}">${ic(icon)}<span>${label}</span></label>`).join("")}</div></fieldset>
         <div class="f"><label for="f-msg">Your message <span class="req">*</span></label>
           <textarea id="f-msg" name="msg" rows="4" maxlength="800" data-v="req" required placeholder="e.g. I need a website for my shop in Takoradi with a WhatsApp order button."></textarea><span class="msg">${MSG.req}</span></div>
-        <div class="hero-actions"><button class="btn btn-primary" type="submit">${ic("chat")} Send via WhatsApp</button><button class="btn btn-outline" type="button" data-email-send>${ic("mail")} Send via Gmail</button></div>
+        <div class="hero-actions"><button class="btn btn-primary" type="submit">${ic("chat")} Send via WhatsApp</button><button class="btn btn-outline" type="button" data-email-send>${ic("mail")} Send via Email</button></div>
         <p class="secure-note">${ic("lock")} Your details go straight to us. Nothing is stored on this website.</p></form>`;
   }
   /** Check every field; highlight problems and focus the first one. */
@@ -390,9 +443,10 @@
     const subject = "Website enquiry – " + g("service");
     const feats = $$('input[name="features"]:checked', form).map(x => clean(x.value, 40));
     const body = `Hello Geneavour Innovations,\n\n${g("msg")}\n\nService: ${g("service")}\nFeatures: ${feats.length ? feats.join(", ") : "-"}\nName: ${g("name")}\nPhone/WhatsApp: ${g("phone")}\nEmail: ${g("email")}`;
-    openExternal(via === "email" ? gmailUrl(subject, body) : waUrl(body));   // Gmail compose or WhatsApp, in a new tab
+    if (via === "email") openEmail(subject, body);   // phone: e-mail app · computer: Gmail in the browser
+    else openExternal(waUrl(body));
     $("#enquiryCard").innerHTML = `<div class="center" style="padding:30px 10px"><div class="m-ico ok" style="margin:0 auto 18px">${ic("check")}</div>
-      <h3>Thank you, ${esc(g("name").split(" ")[0])}!</h3><p style="max-width:420px;margin:10px auto 0">Your message is ready in ${via === "email" ? "Gmail" : "WhatsApp"} — just press <b>send</b>. If nothing opened, allow pop-ups for this site and try again. We'll reply as soon as possible.</p>
+      <h3>Thank you, ${esc(g("name").split(" ")[0])}!</h3><p style="max-width:420px;margin:10px auto 0">Your message is ready in ${via === "email" ? (IS_PHONE ? "your email app" : "Gmail") : "WhatsApp"} — just press <b>send</b>. If nothing opened, ${via === "email" ? `email us at <b>${esc(C.email)}</b>` : "allow pop-ups for this site and try again"}. We'll reply as soon as possible.</p>
       <button class="btn btn-outline" type="button" id="newEnquiry" style="margin-top:20px">Send another message</button></div>`;
   }
 
@@ -488,7 +542,11 @@
     if (t.closest("#openSidebar")) { $("#sidebar").classList.contains("open") ? closeSidebar() : openSidebar("menu"); return; }
     if (t.closest("#closeSidebar") || t.id === "backdrop") { closeSidebar(); return; }
     if (t.closest("#sbSettingsBtn")) { setTab($("#sbSettings").hidden ? "settings" : "menu"); return; }
-    if (t.closest("#sbTheme")) { setPref("theme", prefs.theme === "dark" ? "light" : "dark"); return; }
+    if (t.closest("#sbTheme")) { setPref("theme", shownTheme() === "dark" ? "light" : "dark"); return; }
+    const th = t.closest("[data-themeopt]"); if (th) { setPref("theme", th.dataset.themeopt); return; }
+    const ac = t.closest("#sbSettings [data-accent]"); if (ac) { setPref("accent", ac.dataset.accent); return; }
+    if (t.closest("#shareSite")) { shareSite(); return; }
+    if (t.closest("#copyLink")) { copyLink(); return; }
     if (t.closest("#toTop")) { window.scrollTo({ top: 0, behavior: prefs.motion === "off" ? "auto" : "smooth" }); return; }
     const tab = t.closest("[data-tab]"); if (tab) { setTab(tab.dataset.tab); return; }
     const sz = t.closest("#sbSettings button[data-size]"); if (sz) { setPref("size", sz.dataset.size); return; }
@@ -513,16 +571,6 @@
         <div class="hero-actions" style="margin-top:22px"><button class="btn btn-primary" type="button" data-quote="${s.title}">Request a quote ${ic("arrowR")}</button><a class="btn btn-outline" href="#/projects" data-section="projects">See examples</a></div>`, s.title);
       return;
     }
-    // Technology chip → short explanation
-    const tool = t.closest("[data-tool]");
-    if (tool) {
-      const name = tool.dataset.tool, info = TOOLS[name]; if (!info) return;
-      tool.classList.add("pressed"); setTimeout(() => tool.classList.remove("pressed"), 400);
-      openModal(`<div class="m-ico info">${ic(info[0])}</div><h3>${esc(name)}</h3><p>${esc(info[1])}</p>
-        <div class="tool-meta"><div>${ic("check")}<div><b>What we use it for</b><span>${esc(info[2])}</span></div></div></div>
-        <div class="hero-actions" style="margin-top:22px"><button class="btn btn-primary" type="button" data-quote>Start a project ${ic("arrowR")}</button></div>`, name);
-      return;
-    }
     // FAQ open / close (only one open at a time)
     const fq = t.closest(".faq-q");
     if (fq) { const it = fq.parentElement, was = it.classList.contains("open"); $$(".faq-item", it.parentElement).forEach(x => { x.classList.remove("open"); $(".faq-q", x).setAttribute("aria-expanded", "false"); }); if (!was) { it.classList.add("open"); fq.setAttribute("aria-expanded", "true"); } return; }
@@ -533,7 +581,8 @@
 
   document.addEventListener("submit", e => { e.preventDefault(); if (e.target.id === "enquiryForm") sendEnquiry(e.target, "whatsapp"); });
   document.addEventListener("change", e => {
-    if (e.target.id === "setTheme") setPref("theme", e.target.checked ? "dark" : "light");
+    if (e.target.id === "setContrast") setPref("contrast", e.target.checked ? "on" : "off");
+    if (e.target.id === "setWa") setPref("wa", e.target.checked ? "on" : "off");
     if (e.target.id === "setMotion") setPref("motion", e.target.checked ? "on" : "off");
   });
   // Remove the red error style as soon as the visitor edits a field

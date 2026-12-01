@@ -160,7 +160,7 @@ section{padding:64px 0}
 /* ---------- Sidebar ---------- */
 .backdrop{position:fixed;inset:0;background:rgba(5,10,22,.45);backdrop-filter:blur(3px);z-index:90;opacity:0;visibility:hidden;transition:.3s}
 .backdrop.open{opacity:1;visibility:visible}
-.sidebar{position:fixed;top:0;left:0;height:100%;width:min(360px,86vw);background:var(--surface);border-right:1px solid var(--line);z-index:100;transform:translateX(-102%);transition:transform .38s var(--ease);display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+.sidebar{position:fixed;top:0;left:0;height:100%;width:min(292px,80vw);background:var(--surface);border-right:1px solid var(--line);z-index:100;transform:translateX(-102%);transition:transform .38s var(--ease);display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
 .sidebar.open{transform:none}
 .sb-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
 .sb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:12px 18px 0}
@@ -578,3 +578,106 @@ section[id]{scroll-margin-top:70px}
 .stats-wrap{margin-top:-44px}
 #contact .faq{margin-top:40px}
 .about-grid{gap:40px}
+
+/* =========================================================
+   Colour & polish update
+   Brand palette from the logo: navy #16296b, blue #1d4fc4, orange #f47b20
+   ========================================================= */
+
+/* ---------- Narrower side menu ---------- */
+.sb-head{padding:12px 14px}
+.sb-logo img{height:52px}
+.sb-tools{padding:12px 14px;gap:6px}
+.tool-btn{padding:8px 10px;font-size:.82rem}
+.sb-body{padding:8px 12px 16px}
+.sb-link{padding:10px 10px;font-size:.93rem}
+.sb-foot{padding:12px 14px}
+.sb-label{margin:14px 8px 8px}
+
+/* ---------- Settings panel ---------- */
+.set-block{padding:12px 4px;border-bottom:1px solid var(--line)}
+.set-block .lbl{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.set-block .lbl b{display:block;font-size:.92rem;color:var(--heading)}
+.set-block .lbl small{color:var(--muted);font-size:.78rem}
+.seg--full{display:flex;width:100%}
+.seg--full button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;font-size:.82rem}
+.seg--full button .i{width:15px;height:15px}
+.set-block .swatches{gap:10px;padding-left:4px}
+.set-block .swatches button{width:30px;height:30px}
+.set-row .lbl small{font-size:.78rem}
+.set-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.set-actions .btn{padding:9px 8px;font-size:.8rem}
+
+/* ---------- High contrast ---------- */
+[data-contrast="on"]{--muted:#334155;--line:#94a3b8;--line-2:#64748b;--text:#0b1324}
+[data-contrast="on"][data-theme="dark"]{--muted:#d5deee;--line:#64748b;--line-2:#94a3b8;--text:#ffffff}
+[data-contrast="on"] .card,[data-contrast="on"] .citem,[data-contrast="on"] .form input,[data-contrast="on"] .form select,[data-contrast="on"] .form textarea{border-width:2px}
+[data-contrast="on"] a:focus-visible,[data-contrast="on"] button:focus-visible{outline-width:4px}
+
+/* ---------- Floating WhatsApp button on/off ---------- */
+[data-wa="off"] .wa-float{display:none}
+[data-wa="off"] .to-top{bottom:22px}
+
+/* ---------- Colourful, professional sections (light theme) ---------- */
+.section-title{background:linear-gradient(90deg,var(--heading) 0%,var(--heading) 55%,var(--primary) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eyebrow{color:var(--accent)}
+[data-theme="dark"] .eyebrow{color:#ffa45c}
+html:not([data-theme="dark"]) .section-soft{background:linear-gradient(180deg,#f3f6ff 0%,#fbf8ff 55%,#fff7f0 100%)}
+html:not([data-theme="dark"]) #about{background:radial-gradient(700px 300px at 0% 0%,rgba(29,79,196,.06),transparent 70%),radial-gradient(600px 300px at 100% 100%,rgba(244,123,32,.06),transparent 70%)}
+html:not([data-theme="dark"]) #why{background:radial-gradient(800px 320px at 50% 0%,rgba(29,79,196,.06),transparent 70%)}
+
+/* Rotating icon colours: blue, orange, teal, indigo, green */
+.svc-flex > .card:nth-child(5n+1) .ico,#why .card:nth-child(4n+1) .ico,.stat:nth-child(1) .set-ic{background:rgba(29,79,196,.1);color:#1d4fc4}
+.svc-flex > .card:nth-child(5n+2) .ico,#why .card:nth-child(4n+2) .ico,.stat:nth-child(2) .set-ic{background:rgba(244,123,32,.13);color:#e0680f}
+.svc-flex > .card:nth-child(5n+3) .ico,#why .card:nth-child(4n+3) .ico,.stat:nth-child(3) .set-ic{background:rgba(13,148,136,.12);color:#0d9488}
+.svc-flex > .card:nth-child(5n+4) .ico,#why .card:nth-child(4n+4) .ico,.stat:nth-child(4) .set-ic{background:rgba(124,58,237,.11);color:#7c3aed}
+.svc-flex > .card:nth-child(5n+5) .ico{background:rgba(22,163,74,.12);color:#16a34a}
+.svc-flex > .card:hover .ico,#why .card:hover .ico{color:#fff!important}
+.svc-flex > .card:nth-child(5n+1):hover .ico,#why .card:nth-child(4n+1):hover .ico{background:#1d4fc4!important}
+.svc-flex > .card:nth-child(5n+2):hover .ico,#why .card:nth-child(4n+2):hover .ico{background:#f47b20!important}
+.svc-flex > .card:nth-child(5n+3):hover .ico,#why .card:nth-child(4n+3):hover .ico{background:#0d9488!important}
+.svc-flex > .card:nth-child(5n+4):hover .ico,#why .card:nth-child(4n+4):hover .ico{background:#7c3aed!important}
+.svc-flex > .card:nth-child(5n+5):hover .ico{background:#16a34a!important}
+/* Matching top line on hover */
+.svc-flex > .card:nth-child(5n+2)::before,#why .card:nth-child(4n+2)::before{background:linear-gradient(90deg,#f47b20,#fbbf24)}
+.svc-flex > .card:nth-child(5n+3)::before,#why .card:nth-child(4n+3)::before{background:linear-gradient(90deg,#0d9488,#2dd4bf)}
+.svc-flex > .card:nth-child(5n+4)::before,#why .card:nth-child(4n+4)::before{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.svc-flex > .card:nth-child(5n+5)::before{background:linear-gradient(90deg,#16a34a,#4ade80)}
+
+/* Process: gradient step bubbles */
+.step .bubble{background:linear-gradient(135deg,#1d4fc4,#16296b);color:#fff;border:none;box-shadow:0 10px 24px rgba(29,79,196,.28)}
+.step:nth-child(even) .bubble{background:linear-gradient(135deg,#f47b20,#e0560f);box-shadow:0 10px 24px rgba(244,123,32,.3)}
+.step:hover .bubble{transform:translateY(-5px) scale(1.07)}
+.process::before{background:repeating-linear-gradient(90deg,#f47b20 0 8px,transparent 8px 16px);opacity:.5}
+
+/* About cards: coloured left edge */
+.mv .card:nth-child(1){border-left:4px solid #1d4fc4}
+.mv .card:nth-child(2){border-left:4px solid #f47b20}
+.motto-card{background:linear-gradient(135deg,#16296b,#1d4fc4 60%,#f47b20)!important}
+
+/* Projects: demo tag in brand orange */
+.project .tag-soon{background:rgba(244,123,32,.13);color:#c2560b}
+
+/* Contact section: brand gradient band behind the heading */
+html:not([data-theme="dark"]) #contact{background:linear-gradient(180deg,#eef3ff 0%,#f7f9ff 40%,#fff6ee 100%)}
+.cinfo .citem:nth-child(2) .set-ic{background:rgba(234,67,53,.1);color:#ea4335}
+.cinfo .citem:nth-child(3) .set-ic{background:rgba(29,79,196,.1);color:#1d4fc4}
+.cinfo .citem:nth-child(4) .set-ic{background:rgba(244,123,32,.13);color:#e0680f}
+.cinfo .citem:nth-child(5) .set-ic{background:rgba(124,58,237,.11);color:#7c3aed}
+#enquiryCard{border-top:4px solid var(--primary)}
+
+/* Buttons: richer primary gradient */
+.btn-primary{background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 70%,#16296b))}
+.btn-primary:hover{background:linear-gradient(135deg,color-mix(in srgb,var(--primary) 90%,#fff),var(--primary))}
+.nav-cta{background:linear-gradient(135deg,#f47b20,#e0560f)!important;box-shadow:0 6px 18px rgba(244,123,32,.35)!important}
+.nav-cta:hover{box-shadow:0 10px 26px rgba(244,123,32,.45)!important}
+
+/* Footer: deep navy brand band */
+footer.site{background:linear-gradient(160deg,#0b1a44 0%,#16296b 60%,#1b3a8f 100%);border-top:none;color:#c9d4ee}
+footer.site h4{color:#fff}
+footer.site h4::after{content:"";display:block;width:26px;height:3px;border-radius:3px;background:#f47b20;margin-top:8px}
+footer.site li a{color:#c9d4ee}
+footer.site li a:hover{color:#fff}
+footer.site p{color:#c9d4ee!important}
+footer.site .copy{border-color:rgba(255,255,255,.14);color:#aab8dc}
+.footer-logo img{border:none}
